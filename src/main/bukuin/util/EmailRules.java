@@ -11,8 +11,7 @@ import java.util.regex.Pattern;
  *
  * @author IchsanN
  */
-public class Library {
-    public static String emailRegex = "^[a-zA-Z0-9_!#$%&'*+/=?`{|}~^-]+(?:\\\\.[a-zA-Z0-9_!#$%&'*+/=?`{|}~^-]+↵\\n\" +\n" +
-"\")*@[a-zA-Z0-9-]+(?:\\\\.[a-zA-Z0-9-]+)*$";
+public class EmailRules {
+    public static String emailRegex = "^[_A-Za-z0-9-\\+]+(\\.[_A-Za-z0-9-]+)*@[A-Za-z0-9-]+(\\.[A-Za-z0-9]+)*(\\.[A-Za-z]{2,})$";
     public static Pattern emailPattern = Pattern.compile(emailRegex);
 }

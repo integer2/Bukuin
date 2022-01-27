@@ -12,7 +12,7 @@ import main.bukuin.exception.NameEmptyException;
 import main.bukuin.exception.PasswordEmptyException;
 import main.bukuin.exception.UsernameDuplicateException;
 import main.bukuin.exception.UsernameEmptyException;
-import main.bukuin.util.Library;
+import main.bukuin.util.EmailRules;
 
 public class Validation {
 
@@ -34,7 +34,7 @@ public class Validation {
         if ("".equals(email)) {
             throw new EmailEmptyException();
         }
-        if (!Library.emailPattern.matcher(email).matches()) {
+        if (!EmailRules.emailPattern.matcher(email).matches()) {
             throw new EmailNotValidExcepetion();
         }
         return true;

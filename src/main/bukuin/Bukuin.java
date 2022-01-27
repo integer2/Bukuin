@@ -5,16 +5,13 @@
  */
 package main.bukuin;
 
-import java.sql.ResultSet;
-import main.bukuin.db.DBHelper;
 import main.bukuin.system.Validation;
-import main.bukuin.util.Library;
 
 public class Bukuin {
 
     public static void main(String[] args) {
         try {
-            System.out.println(Validation.email("alice@example.com"));
+            System.out.println(Validation.email("tester@bukuin.com"));
         } catch (Exception e) {
             System.out.println(e);
         }
