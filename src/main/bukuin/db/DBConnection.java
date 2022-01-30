@@ -20,4 +20,14 @@ public class DBConnection {
         }
         return connection;
     }
+    
+    public static boolean isConnected() {
+        try {
+            DBConnection.getConnection();
+            return true;
+        } catch (SQLException e) {
+            System.out.println("Koneksi Gagal, Database Tidak Terhubung!");
+        }
+        return false;
+    }
 }

@@ -6,6 +6,8 @@
 package main.bukuin;
 
 import java.sql.SQLException;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import main.bukuin.db.DBConnection;
 import main.bukuin.entity.User;
 import main.bukuin.repository.UserRepository;
@@ -14,10 +16,12 @@ import main.bukuin.system.LoginSession;
 public class Bukuin {
 
     public static void main(String[] args) {
-        try {
-            LoginSession loginSession = new LoginSession();
-        } catch (Exception e) {
-            System.out.println(e.getMessage());
+        if (DBConnection.isConnected()) {
+            try {
+                LoginSession loginSession = new LoginSession();
+            } catch (Exception e) {
+                System.out.println(e.getMessage());
+            }
         }
     }
 }
