@@ -10,5 +10,8 @@ package main.bukuin.exception;
  * @author IchsanN
  */
 public class NameEmptyException extends RuntimeException {
-    
+    @Override
+    public String getMessage() {
+        return "Nama Tidak Boleh Kosong!";
+    }
 }

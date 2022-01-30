@@ -5,15 +5,19 @@
  */
 package main.bukuin;
 
-import main.bukuin.system.Validation;
+import java.sql.SQLException;
+import main.bukuin.db.DBConnection;
+import main.bukuin.entity.User;
+import main.bukuin.repository.UserRepository;
+import main.bukuin.system.LoginSession;
 
 public class Bukuin {
 
     public static void main(String[] args) {
         try {
-            System.out.println(Validation.email("tester@bukuin.com"));
+            LoginSession loginSession = new LoginSession();
         } catch (Exception e) {
-            System.out.println(e);
+            System.out.println(e.getMessage());
         }
     }
 }

@@ -3,7 +3,7 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-package main.bukuin.system;
+package main.bukuin.util;
 
 import main.bukuin.exception.EmailDuplicateException;
 import main.bukuin.exception.EmailEmptyException;
@@ -12,7 +12,6 @@ import main.bukuin.exception.NameEmptyException;
 import main.bukuin.exception.PasswordEmptyException;
 import main.bukuin.exception.UsernameDuplicateException;
 import main.bukuin.exception.UsernameEmptyException;
-import main.bukuin.util.EmailRules;
 
 public class Validation {
 
@@ -46,12 +45,16 @@ public class Validation {
         }
         return true;
     }
-    
+
     public static boolean isUsernameExist(String username) throws UsernameDuplicateException {
         return true;
     }
-    
+
     public static boolean isEmailExist(String email) throws EmailDuplicateException {
+        return true;
+    }
+
+    public static boolean isAccountValid(String username, String password) {
         return true;
     }
 }

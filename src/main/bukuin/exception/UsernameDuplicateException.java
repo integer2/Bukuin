@@ -10,5 +10,8 @@ package main.bukuin.exception;
  * @author IchsanN
  */
 public class UsernameDuplicateException extends RuntimeException{
-    
+    @Override
+    public String getMessage() {
+        return "Username Sudak Ada Yang Pakai!";
+    }
 }

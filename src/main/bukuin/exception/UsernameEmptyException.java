@@ -12,6 +12,6 @@ package main.bukuin.exception;
 public class UsernameEmptyException extends RuntimeException {
     @Override
     public String getMessage() {
-        return "Password Tidak Boleh Kosong!";
+        return "Username Tidak Boleh Kosong!";
     }
 }

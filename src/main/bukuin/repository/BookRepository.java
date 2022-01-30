@@ -3,22 +3,12 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-package main.bukuin.model;
+package main.bukuin.repository;
 
 /**
  *
  * @author IchsanN
  */
-public class Owner extends User implements OwnerAccess {
-
-    @Override
-    public void addNewAdmin() {
-        
-    }
-
-    @Override
-    public void showAllTransaction() {
-        
-    }
+public class BookRepository {
     
 }

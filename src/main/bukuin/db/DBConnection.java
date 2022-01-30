@@ -8,12 +8,14 @@ package main.bukuin.db;
 import main.bukuin.util.DBEnv;
 import java.sql.Connection;
 import java.sql.DriverManager;
+import java.sql.SQLException;
 
-public class DBHelper {
+public class DBConnection {
+
     private static Connection connection = null;
 
-    public static Connection getConnection() throws Exception {
-        if(connection == null) {
+    public static Connection getConnection() throws SQLException {
+        if (connection == null || connection.isClosed()) {
             connection = DriverManager.getConnection(DBEnv.url, DBEnv.user, DBEnv.password);
         }
         return connection;
