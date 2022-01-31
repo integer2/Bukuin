@@ -10,5 +10,8 @@ package main.bukuin.exception;
  * @author IchsanN
  */
 public class EmailEmptyException extends RuntimeException{
-    
+    @Override
+    public String getMessage() {
+        return "Email Tidak Boleh Kosong";
+    }
 }

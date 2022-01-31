@@ -92,9 +92,10 @@ public class UserRepository {
     }
 
     public String getRoleName(int roleId) throws SQLException {
-        query = "SELECT role.nama FROM role, user WHERE user.RoleId=?";
+        query = "SELECT role.nama FROM role, user WHERE user.RoleId=? && role.id=?";
         PreparedStatement selectRoleName = DBConnection.getConnection().prepareStatement(query);
         selectRoleName.setInt(1, roleId);
+        selectRoleName.setInt(2, roleId);
         ResultSet rs = selectRoleName.executeQuery();
         if (!rs.next()) {
             throw new RuntimeException("Role Tidak Ditemukan!");
