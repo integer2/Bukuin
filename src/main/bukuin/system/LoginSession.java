@@ -5,7 +5,7 @@
  */
 package main.bukuin.system;
 
-import main.bukuin.util.Validation;
+import main.bukuin.util.validation.UserValidation;
 import java.sql.SQLException;
 import java.util.Scanner;
 import main.bukuin.entity.User;
@@ -20,42 +20,45 @@ public final class LoginSession implements LoginValidation {
     private UserRepository userRepository = new UserRepository();
     private User user;
 
-    public LoginSession() {
+    public void login() {
         Scanner scanner = new Scanner(System.in);
         System.out.print("Username : ");
         username = scanner.nextLine();
         System.out.print("Password : ");
         password = scanner.nextLine();
         try {
-            user = userRepository.select(username, password);
-            isValid();
+            if (isUsernameValid(username) && isPasswordValid(password) && isAccountValid(user = userRepository.select(username, password))) {
+                setValid(true);
+            }
         } catch (Exception e) {
             System.out.println(e.getMessage());
         }
     }
 
-    public boolean isValid() throws SQLException {
-        if(this.isUsernameValid(username) && this.isPasswordValid(password) && this.isAccountValid(user)) {
-            valid = true;
-        }
+    public void setValid(boolean valid) {
+        this.valid = valid;
+    }
+
+    public boolean isValid() {
         return valid;
+    }
+
+    public User getUser() {
+        return this.user;
     }
 
     @Override
     public boolean isUsernameValid(String username) {
-        return Validation.username(username);
+        return UserValidation.isUsernameValid(username);
     }
 
     @Override
     public boolean isPasswordValid(String password) {
-        return Validation.password(password);
+        return UserValidation.isPasswordValid(password);
     }
 
     @Override
     public boolean isAccountValid(User user) throws SQLException, UserNotFoundException {
-        if(user == null) {
-            throw new UserNotFoundException();
-        }
-        return true;
+        return UserValidation.isAccountValid(user);
     }
 }

@@ -3,33 +3,37 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-package main.bukuin.util;
+package main.bukuin.util.validation;
 
+import java.sql.SQLException;
+import main.bukuin.entity.User;
 import main.bukuin.exception.EmailDuplicateException;
 import main.bukuin.exception.EmailEmptyException;
 import main.bukuin.exception.EmailNotValidExcepetion;
 import main.bukuin.exception.NameEmptyException;
 import main.bukuin.exception.PasswordEmptyException;
+import main.bukuin.exception.UserNotFoundException;
 import main.bukuin.exception.UsernameDuplicateException;
 import main.bukuin.exception.UsernameEmptyException;
+import main.bukuin.util.EmailRules;
 
-public class Validation {
+public class UserValidation {
 
-    public static boolean username(String username) throws UsernameEmptyException {
+    public static boolean isUsernameValid(String username) throws UsernameEmptyException {
         if ("".equals(username)) {
             throw new UsernameEmptyException();
         }
         return true;
     }
 
-    public static boolean password(String password) throws PasswordEmptyException {
+    public static boolean isPasswordValid(String password) throws PasswordEmptyException {
         if ("".equals(password)) {
             throw new PasswordEmptyException();
         }
         return true;
     }
 
-    public static boolean email(String email) throws EmailEmptyException, EmailNotValidExcepetion {
+    public static boolean isEmailValid(String email) throws EmailEmptyException, EmailNotValidExcepetion {
         if ("".equals(email)) {
             throw new EmailEmptyException();
         }
@@ -39,7 +43,7 @@ public class Validation {
         return true;
     }
 
-    public static boolean name(String name) throws NameEmptyException {
+    public static boolean isNameValid(String name) throws NameEmptyException {
         if ("".equals(name)) {
             throw new NameEmptyException();
         }
@@ -54,7 +58,10 @@ public class Validation {
         return true;
     }
 
-    public static boolean isAccountValid(String username, String password) {
+    public static boolean isAccountValid(User user) throws UserNotFoundException, SQLException {
+        if (user == null) {
+            throw new UserNotFoundException();
+        }
         return true;
     }
 }

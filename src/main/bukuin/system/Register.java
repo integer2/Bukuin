@@ -1,10 +1,39 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package main.bukuin.system;
 
-public class Register {
+import java.sql.SQLException;
+import main.bukuin.entity.User;
+import main.bukuin.exception.UserNotFoundException;
+import main.bukuin.util.validation.UserValidation;
+
+public class Register implements RegisterValidation{
+
+    public Register() {
+        
+    }
+
+    @Override
+    public boolean isNameValid(String name) {
+        return UserValidation.isNameValid(name);
+    }
+
+    @Override
+    public boolean isEmailValid(String email) {
+        return UserValidation.isEmailValid(email);
+    }
+
+    @Override
+    public boolean isUsernameValid(String username) {
+        return UserValidation.isUsernameValid(username);
+    }
+
+    @Override
+    public boolean isPasswordValid(String password) {
+        return UserValidation.isPasswordValid(password);
+    }
+
+    @Override
+    public boolean isAccountValid(User user) throws SQLException, UserNotFoundException {
+        return true;
+    }
     
 }
