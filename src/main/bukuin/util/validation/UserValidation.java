@@ -15,9 +15,12 @@ import main.bukuin.exception.PasswordEmptyException;
 import main.bukuin.exception.UserNotFoundException;
 import main.bukuin.exception.UsernameDuplicateException;
 import main.bukuin.exception.UsernameEmptyException;
+import main.bukuin.repository.UserRepository;
 import main.bukuin.util.EmailRules;
 
 public class UserValidation {
+
+    private static UserRepository userRepository = new UserRepository();
 
     public static boolean isUsernameValid(String username) throws UsernameEmptyException {
         if ("".equals(username)) {
@@ -50,11 +53,17 @@ public class UserValidation {
         return true;
     }
 
-    public static boolean isUsernameExist(String username) throws UsernameDuplicateException {
+    public static boolean isUsernameExist(String username) throws UsernameDuplicateException, SQLException {
+        if (userRepository.selectUsername(username).next()) {
+            throw new UsernameDuplicateException();
+        }
         return true;
     }
 
-    public static boolean isEmailExist(String email) throws EmailDuplicateException {
+    public static boolean isEmailExist(String email) throws EmailDuplicateException, SQLException {
+        if (userRepository.selectEmail(email).next()) {
+            throw new EmailDuplicateException();
+        }
         return true;
     }
 

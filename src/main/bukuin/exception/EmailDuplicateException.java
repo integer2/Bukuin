@@ -10,5 +10,8 @@ package main.bukuin.exception;
  * @author IchsanN
  */
 public class EmailDuplicateException extends RuntimeException {
-
+    @Override
+    public String getMessage() {
+        return "Email Sudah Digunakan!";
+    }
 }

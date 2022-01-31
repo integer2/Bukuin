@@ -71,8 +71,24 @@ public class UserRepository {
         rs.close();
         return user;
     }
+    
+    public ResultSet selectEmail(String email) throws SQLException {
+        query = "SELECT * FROM user WHERE email=?";
+        PreparedStatement emailStmt = DBConnection.getConnection().prepareStatement(query);
+        emailStmt.setString(1, email);
+        return emailStmt.executeQuery();
+    }
+    
+    public ResultSet selectUsername(String username) throws SQLException {
+        query = "SELECT * FROM user WHERE username=?";
+        PreparedStatement usernameStmt = DBConnection.getConnection().prepareStatement(query);
+        usernameStmt.setString(1, username);
+        return usernameStmt.executeQuery();
+    }
 
-    public void selectAll() {
+    public ResultSet selectAll() throws SQLException {
+        query = "SELECT * FROM user";
+        return DBConnection.getConnection().createStatement().executeQuery(query);
     }
 
     public String getRoleName(int roleId) throws SQLException {

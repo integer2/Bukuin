@@ -10,5 +10,8 @@ package main.bukuin.exception;
  * @author IchsanN
  */
 public class EmailNotValidExcepetion extends RuntimeException {
-    
+    @Override
+    public String getMessage() {
+        return "Email Tidak Valid";
+    }
 }

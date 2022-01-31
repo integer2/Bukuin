@@ -12,15 +12,19 @@ import main.bukuin.entity.User;
 import main.bukuin.exception.UserNotFoundException;
 import main.bukuin.repository.UserRepository;
 
-public final class LoginSession implements LoginValidation {
+public final class Login implements LoginValidation {
 
     private String username;
     private String password;
     private boolean valid = false;
-    private UserRepository userRepository = new UserRepository();
+    private final UserRepository userRepository;
     private User user;
 
-    public void login() {
+    public Login() {
+        userRepository = new UserRepository();
+    }
+
+    public void run() {
         Scanner scanner = new Scanner(System.in);
         System.out.print("Username : ");
         username = scanner.nextLine();
@@ -30,7 +34,7 @@ public final class LoginSession implements LoginValidation {
             if (isUsernameValid(username) && isPasswordValid(password) && isAccountValid(user = userRepository.select(username, password))) {
                 setValid(true);
             }
-        } catch (Exception e) {
+        } catch (SQLException | UserNotFoundException e) {
             System.out.println(e.getMessage());
         }
     }

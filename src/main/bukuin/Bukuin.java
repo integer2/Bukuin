@@ -6,19 +6,24 @@
 package main.bukuin;
 
 import main.bukuin.db.DBConnection;
-import main.bukuin.system.LoginSession;
+import main.bukuin.system.Login;
+import main.bukuin.system.Register;
 
 public class Bukuin {
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws InterruptedException {
         if (DBConnection.isConnected()) {
             try {
-                LoginSession loginSession = new LoginSession();
+                // Register register = new Register();
+                // register.run();
+
+                Login login = new Login();
                 do {
-                    loginSession.login();
+                    login.run();
                     System.out.println("");
-                } while (!loginSession.isValid());
-                loginSession.getUser().menu();
+                } while (!login.isValid());
+                login.getUser().menu();
+
             } catch (Exception e) {
                 System.out.println(e.getMessage());
             }
