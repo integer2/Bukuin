@@ -10,5 +10,9 @@ package main.bukuin.entity;
  * @author IchsanN
  */
 public interface OwnerAccess extends AdminAccess {
-    public void addNewAdmin();
+    void showAllAdmin();
+    void addNewAdmin();
+    void deleteAdmin();
+    void addNewCustomer();
+    void deleteCustomer();
 }

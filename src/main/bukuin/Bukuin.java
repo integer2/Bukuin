@@ -11,22 +11,19 @@ import main.bukuin.system.Register;
 
 public class Bukuin {
 
-    public static void main(String[] args) throws InterruptedException {
+    public static void main(String[] args) {
         if (DBConnection.isConnected()) {
-            try {
-                // Register register = new Register();
-                // register.run();
-
-                Login login = new Login();
-                do {
-                    login.run();
-                    System.out.println("");
-                } while (!login.isValid());
-                login.getUser().menu();
-
-            } catch (Exception e) {
-                System.out.println(e.getMessage());
-            }
+            Register register = new Register();
+//            do {
+//                register.run();
+//                System.out.println("");
+//            } while (!register.isValid());
+            Login login = new Login();
+            do {
+                login.run();
+                System.out.println("");
+            } while (!login.isValid());
+            login.getUser().menu();
         }
     }
 }

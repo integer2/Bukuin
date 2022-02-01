@@ -10,5 +10,13 @@ package main.bukuin.entity;
  * @author IchsanN
  */
 public class Book {
-    
+    private int id;
+    private String judul;
+    private String penulis;
+    private String penerbit;
+    private String tahunTerbit;
+    private int kategoriID;
+
+    public Book() {
+    }
 }

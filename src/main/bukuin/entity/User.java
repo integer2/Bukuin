@@ -16,6 +16,9 @@ public abstract class User {
     protected String username;
     protected String password;
     protected int role;
+    
+    public User() {
+    }
 
     public User(String UID, String nama, String email, String username, String password, int role) {
         this.UID = UID;
@@ -75,4 +78,6 @@ public abstract class User {
     }
     
     public abstract void menu();
+    
+    public abstract void profile();
 }

@@ -3,7 +3,7 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-package main.bukuin.util.validation;
+package main.bukuin.util;
 
 import java.sql.SQLException;
 import main.bukuin.entity.User;

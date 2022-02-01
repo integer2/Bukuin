@@ -11,4 +11,5 @@ package main.bukuin.entity;
  */
 public interface AdminAccess {
     public void showAllTransaction();
+    public void showAllCustomer();
 }

@@ -5,22 +5,26 @@
  */
 package main.bukuin.db;
 
-import main.bukuin.util.DBEnv;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 
 public class DBConnection {
 
-    private static Connection connection = null;
+    static final String DATABASENAME = "bukuin_db";
+    static final String URL = "jdbc:mysql://localhost:3306/" + DATABASENAME;
+    static final String USER = "root";
+    static final String PASSWORD = "";
+
+    private static Connection connection;
 
     public static Connection getConnection() throws SQLException {
         if (connection == null || connection.isClosed()) {
-            connection = DriverManager.getConnection(DBEnv.url, DBEnv.user, DBEnv.password);
+            connection = DriverManager.getConnection(URL, USER, PASSWORD);
         }
         return connection;
     }
-    
+
     public static boolean isConnected() {
         try {
             DBConnection.getConnection();

@@ -11,6 +11,9 @@ package main.bukuin.entity;
  */
 public class Admin extends User implements AdminAccess {
 
+    public Admin() {
+    }
+
     public Admin(String UID, String nama, String email, String username, String password, int role) {
         super(UID, nama, email, username, password, role);
     }
@@ -22,7 +25,21 @@ public class Admin extends User implements AdminAccess {
 
     @Override
     public void menu() {
-        System.out.println("Admin");
+        System.out.println("1. Kelola Buku");
+        System.out.println("2. Daftar Customer");
+        System.out.println("3. Daftar Transaksi");
+        System.out.println("4. Profile");
+        System.out.println("5. Logout");
+    }
+
+    @Override
+    public void profile() {
+        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+    }
+
+    @Override
+    public void showAllCustomer() {
+        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
     }
 
 }
