@@ -109,50 +109,14 @@ public class UserRepository {
         }
         return rs.getString(1);
     }
-
-    public ResultSet selectAllAdmin() throws SQLException {
-        query = "SELECT UID, user.nama, email, username, password, tanggal_dibuat FROM user, role WHERE user.roleid=role.id AND role.nama=\"Admin\"";
+    
+    public ResultSet selectAll(String roleName) throws SQLException {
+        query = "SELECT UID, user.nama, email, username, password, tanggal_dibuat FROM user, role WHERE user.roleid=role.id AND role.nama=\""+roleName+"\"";
         return DBConnection.getConnection().createStatement().executeQuery(query);
     }
 
-    public ResultSet selectAllCustomer() throws SQLException {
-        query = "SELECT UID, user.nama, email, username, password, tanggal_dibuat FROM user, role WHERE user.roleid=role.id AND role.nama=\"Customer\";";
-        return DBConnection.getConnection().createStatement().executeQuery(query);
-    }
-
-    public void showUser() {
-
-    }
-
-    public int maxNamaLength(String roleName) throws SQLException {
-        query = "SELECT max(char_length(user.nama)) FROM user, role WHERE user.roleid=role.id AND role.nama=\"" + roleName +"\"";
-        ResultSet rs = DBConnection.getConnection().createStatement().executeQuery(query);
-        if (rs.next()) {
-            return rs.getInt(1);
-        }
-        return 0;
-    }
-
-    public int maxEmailLength(String roleName) throws SQLException {
-        query = "SELECT max(char_length(user.email)) FROM user, role WHERE user.roleid=role.id AND role.nama=\"" + roleName +"\"";
-        ResultSet rs = DBConnection.getConnection().createStatement().executeQuery(query);
-        if (rs.next()) {
-            return rs.getInt(1);
-        }
-        return 0;
-    }
-
-    public int maxUsernameLength(String roleName) throws SQLException {
-        query = "SELECT max(char_length(user.username)) FROM user, role WHERE user.roleid=role.id AND role.nama=\"" + roleName +"\"";
-        ResultSet rs = DBConnection.getConnection().createStatement().executeQuery(query);
-        if (rs.next()) {
-            return rs.getInt(1);
-        }
-        return 0;
-    }
-
-    public int maxPasswordLength(String roleName) throws SQLException {
-        query = "SELECT max(char_length(user.password)) FROM user, role WHERE user.roleid=role.id AND role.nama=\"" + roleName +"\"";
+    public int getMaxLength(String column, String roleName) throws SQLException {
+        query = "SELECT max(char_length(user." + column + ")) FROM user, role WHERE user.roleid=role.id AND role.nama=\"" + roleName + "\"";
         ResultSet rs = DBConnection.getConnection().createStatement().executeQuery(query);
         if (rs.next()) {
             return rs.getInt(1);

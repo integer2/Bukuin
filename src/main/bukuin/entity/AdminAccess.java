@@ -12,4 +12,8 @@ package main.bukuin.entity;
 public interface AdminAccess {
     public void showAllTransaction();
     public void showAllCustomer();
+    public void showAllBook();
+    public void addNewBook();
+    public void deleteBook();
+    public void updateBook();
 }

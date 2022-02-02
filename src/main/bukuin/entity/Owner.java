@@ -10,12 +10,17 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import main.bukuin.repository.BookRepository;
 import main.bukuin.repository.UserRepository;
+import main.bukuin.tablemaker.BookTable;
 import main.bukuin.tablemaker.UserTable;
 
 public class Owner extends User implements OwnerAccess {
 
     static UserRepository userRepository = new UserRepository();
+    static BookRepository bookRepository = new BookRepository();
 
     public Owner() {
     }
@@ -151,9 +156,34 @@ public class Owner extends User implements OwnerAccess {
             System.out.println("1. Daftar Buku");
             System.out.println("2. Tambah Buku");
             System.out.println("3. Hapus Buku");
+            System.out.println("4. Hapus Buku");
             System.out.println("0. Kembali");
             System.out.print("Masukkan Pilihan : ");
             menu = scan.nextLine();
+            switch (menu) {
+                case "1":
+                    System.out.println("");
+                    showAllBook();
+                    break;
+                case "2":
+                    System.out.println("");
+                    addNewBook();
+                    break;
+                case "3":
+                    System.out.println("");
+                    deleteCustomer();
+                    break;
+                case "4":
+                    System.out.println("");
+                    updateBook();
+                    break;
+                case "0":
+                    break;
+                default:
+                    System.out.println("Masukkan Salah!");
+                    System.out.println("");
+                    break;
+            }
         } while (!"0".equals(menu));
     }
 
@@ -199,32 +229,32 @@ public class Owner extends User implements OwnerAccess {
     @Override
     public void showAllAdmin() {
         try {
-            List<Integer> CL = new ArrayList<Integer>();
+            List<Integer> CL = new ArrayList<>();
             CL.add(4);
-            CL.add(userRepository.maxNamaLength("Admin"));
-            CL.add(userRepository.maxEmailLength("Admin"));
-            CL.add(userRepository.maxUsernameLength("Admin"));
-            CL.add(userRepository.maxPasswordLength("Admin"));
+            CL.add(userRepository.getMaxLength("nama", "Admin"));
+            CL.add(userRepository.getMaxLength("email", "Admin"));
+            CL.add(userRepository.getMaxLength("username", "Admin"));
+            CL.add(userRepository.getMaxLength("password", "Admin"));
             CL.add(4);
-            ResultSet rs = userRepository.selectAllAdmin();
+            ResultSet rs = userRepository.selectAll("Admin");
             UserTable ut = new UserTable(rs, CL);
             ut.display();
         } catch (SQLException ex) {
-            System.out.println(ex.getMessage());
+            System.out.println(ex);
         }
     }
 
     @Override
     public void showAllCustomer() {
         try {
-            List<Integer> CL = new ArrayList<Integer>();
+            List<Integer> CL = new ArrayList<>();
             CL.add(4);
-            CL.add(userRepository.maxNamaLength("Customer"));
-            CL.add(userRepository.maxEmailLength("Customer"));
-            CL.add(userRepository.maxUsernameLength("Customer"));
-            CL.add(userRepository.maxPasswordLength("Customer"));
+            CL.add(userRepository.getMaxLength("nama", "Customer"));
+            CL.add(userRepository.getMaxLength("email", "Customer"));
+            CL.add(userRepository.getMaxLength("username", "Customer"));
+            CL.add(userRepository.getMaxLength("password", "Customer"));
             CL.add(4);
-            ResultSet rs = userRepository.selectAllCustomer();
+            ResultSet rs = userRepository.selectAll("Customer");
             UserTable ut = new UserTable(rs, CL);
             ut.display();
         } catch (Exception e) {
@@ -255,6 +285,39 @@ public class Owner extends User implements OwnerAccess {
         } catch (Exception ex) {
             System.out.println(ex);
         }
+    }
+
+    @Override
+    public void showAllBook() {
+        try {
+            ResultSet rs = bookRepository.selectAll();
+            List<Integer> CL = new ArrayList<>();
+            CL.add(bookRepository.getMaxLength("ID"));
+            CL.add(bookRepository.getMaxLength("KategoriID"));
+            CL.add(bookRepository.getMaxLength("Judul"));
+            CL.add(bookRepository.getMaxLength("Penulis"));
+            CL.add(bookRepository.getMaxLength("Penerbit"));
+            CL.add(bookRepository.getMaxLength("Tahun_Terbit"));
+            BookTable bookTable = new BookTable(rs, CL);
+            bookTable.display();
+        } catch (SQLException ex) {
+            System.out.println(ex.getMessage());
+        }
+    }
+
+    @Override
+    public void addNewBook() {
+        
+    }
+
+    @Override
+    public void deleteBook() {
+        
+    }
+
+    @Override
+    public void updateBook() {
+        
     }
 
 }

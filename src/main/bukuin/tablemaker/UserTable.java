@@ -18,63 +18,18 @@ import java.util.logging.Logger;
  *
  * @author IchsanN
  */
-public class UserTable {
-
-    private ResultSet rs;
-    private int width;
-    private int margin = 2;
-    private int columnCount;
-    private ResultSetMetaData metaData;
-    private String rowVert = "";
-    final String VERT = "-";
-    final String HOR = "|";
-    final String PL = "+";
-    private List<Integer> CL;
+public class UserTable extends AbstrackTableMaker{
 
     public UserTable(ResultSet rs, List<Integer> CL) throws SQLException {
-        this.rs = rs;
-        this.CL = CL;
-        metaData = rs.getMetaData();
-        columnCount = metaData.getColumnCount();
+        super(rs, CL);
     }
 
-    private void setCL() {
-        try {
-            for (int i = 1; i <= columnCount; i++) {
-                if (metaData.getColumnName(i).length() > CL.get(i - 1)) {
-                    CL.set(i - 1, metaData.getColumnName(i).length());
-                }
-            }
-        } catch (Exception e) {
-            System.out.println(e.getMessage());
-        }
-    }
-
-    private void setWidth() {
-        int sumLen = 0;
-        for (Integer i : CL) {
-            sumLen += i;
-        }
-        width = (columnCount + 1) + sumLen + (2 * columnCount);
-    }
-
-    public void setRowVert() {
-        for (int i = 0; i < width; i++) {
-            if (i == 0) {
-                rowVert += PL;
-            } else if (i == width - 1) {
-                rowVert += PL;
-            } else {
-                rowVert += VERT;
-            }
-        }
-    }
-
+    @Override
     public void display() throws SQLException {
         setCL();
         setWidth();
         setRowVert();
-        List<String> columnName = new ArrayList<String>();
+        List<String> columnName = new ArrayList<>();
         for (int i = 1; i <= columnCount; i++) {
             columnName.add(metaData.getColumnName(i));
         }
