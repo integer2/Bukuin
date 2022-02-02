@@ -30,6 +30,7 @@ public class Owner extends User implements OwnerAccess {
         String menu;
         String opsi;
         do {
+            System.out.println("Halo " + this.username);
             System.out.println("1. Kelola Admin");
             System.out.println("2. Kelola Customer");
             System.out.println("3. Kelola Buku");
