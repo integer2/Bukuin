@@ -14,7 +14,7 @@ public class Customer extends User {
     public Customer() {
     }
 
-    public Customer(String UID, String nama, String email, String username, String password, int role) {
+    public Customer(int UID, String nama, String email, String username, String password, int role) {
         super(UID, nama, email, username, password, role);
     }
 

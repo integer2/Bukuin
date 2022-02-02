@@ -7,18 +7,20 @@ package main.bukuin.entity;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
 import main.bukuin.repository.UserRepository;
+import main.bukuin.tablemaker.UserTable;
 
 public class Owner extends User implements OwnerAccess {
 
     static UserRepository userRepository = new UserRepository();
-    Scanner menuScan = new Scanner(System.in);
 
     public Owner() {
     }
 
-    public Owner(String UID, String nama, String email, String username, String password, int role) {
+    public Owner(int UID, String nama, String email, String username, String password, int role) {
         super(UID, nama, email, username, password, role);
     }
 
@@ -26,71 +28,132 @@ public class Owner extends User implements OwnerAccess {
     public void menu() {
         Scanner scan = new Scanner(System.in);
         String menu;
+        String opsi;
         do {
             System.out.println("1. Kelola Admin");
             System.out.println("2. Kelola Customer");
             System.out.println("3. Kelola Buku");
             System.out.println("4. Daftar Transaksi");
             System.out.println("5. Profile");
-            System.out.println("6. Logout");
-            System.out.print("Masukkan Pilihan (1-6) : ");
+            System.out.println("0. Logout");
+            System.out.print("Masukkan Pilihan : ");
             menu = scan.nextLine();
             switch (menu) {
                 case "1":
+                    System.out.println("");
                     menuKelolaAdmin();
                     break;
                 case "2":
+                    System.out.println("");
                     menuKelolaCustomer();
                     break;
                 case "3":
-                    System.out.println("opsi");
+                    System.out.println("");
+                    menuKelolaBuku();
                     break;
                 case "4":
-                    System.out.println("opsi");
+                    System.out.println("");
+                    menuKelolaBuku();
                     break;
                 case "5":
+                    System.out.println("");
                     System.out.println("opsi");
                     break;
-                case "6":
-                    System.out.println("opsi");
+                case "0":
+                    System.out.print("Apakah Anda Yakin Ingin \"Logout\" ? (Y/N) : ");
+                    opsi = scan.nextLine();
+                    if ("y".equalsIgnoreCase(opsi)) {
+                        menu = "0";
+                    } else {
+                        menu = "";
+                    }
                     break;
                 default:
-                    System.out.println("Masukkan Opsi 1 - 6");
+                    System.out.println("Masukkan Salah!");
+                    System.out.println("");
+                    break;
             }
-        } while (!"6".equals(menu));
+            System.out.println("");
+        } while (!"0".equals(menu));
     }
 
     public void menuKelolaAdmin() {
+        Scanner scan = new Scanner(System.in);
         String menu;
         do {
             System.out.println("1. Daftar Admin");
             System.out.println("2. Tambah Admin");
             System.out.println("3. Hapus Admin");
             System.out.println("0. Kembali");
-            System.out.print("Masukkan Pilihan (1-3) : ");
-            menu = menuScan.nextLine();
+            System.out.print("Masukkan Pilihan : ");
+            menu = scan.nextLine();
             switch (menu) {
                 case "1":
+                    System.out.println("");
                     showAllAdmin();
                     break;
                 case "2":
+                    System.out.println("");
                     addNewAdmin();
                     break;
                 case "3":
+                    System.out.println("");
                     deleteAdmin();
                     break;
                 case "0":
                     break;
                 default:
-                    System.out.println("Masukkan Opsi 1 - 4");
+                    System.out.println("Masukkan Salah");
+                    System.out.println("");
+                    break;
             }
         } while (!"0".equals(menu));
     }
 
     public void menuKelolaCustomer() {
-        System.out.println("1. Daftar Customer");
-        System.out.println("2. Tambah Customer");
-        System.out.println("3. Hapus Customer");
+        Scanner scan = new Scanner(System.in);
+        String menu;
+        do {
+            System.out.println("1. Daftar Customer");
+            System.out.println("2. Tambah Customer");
+            System.out.println("3. Hapus Customer");
+            System.out.println("0. Kembali");
+            System.out.print("Masukkan Pilihan : ");
+            menu = scan.nextLine();
+            switch (menu) {
+                case "1":
+                    System.out.println("");
+                    showAllCustomer();
+                    break;
+                case "2":
+                    System.out.println("");
+                    addNewCustomer();
+                    break;
+                case "3":
+                    System.out.println("");
+                    deleteCustomer();
+                    break;
+                case "0":
+                    break;
+                default:
+                    System.out.println("Masukkan Salah!");
+                    System.out.println("");
+                    break;
+            }
+        } while (!"0".equals(menu));
+    }
+
+    public void menuKelolaBuku() {
+        Scanner scan = new Scanner(System.in);
+        String menu;
+        do {
+            System.out.println("1. Daftar Buku");
+            System.out.println("2. Tambah Buku");
+            System.out.println("3. Hapus Buku");
+            System.out.println("0. Kembali");
+            System.out.print("Masukkan Pilihan : ");
+            menu = scan.nextLine();
+        } while (!"0".equals(menu));
     }
 
     public void daftarTransaksi() {
@@ -99,7 +162,9 @@ public class Owner extends User implements OwnerAccess {
 
     @Override
     public void addNewAdmin() {
-        userRepository.addUser(2);
+        if (userRepository.addUser(2)) {
+            System.out.println("Admin Telah Ditambahkan");
+        }
     }
 
     @Override
@@ -107,7 +172,7 @@ public class Owner extends User implements OwnerAccess {
         try {
             int uid;
             Scanner intScanner = new Scanner(System.in);
-            System.out.println("Masukkan UID Admin Yang Akana Dihapus");
+            System.out.println("Masukkan UID Admin Yang Akan Dihapus");
             System.out.print("~ ");
             uid = intScanner.nextInt();
             if (userRepository.deleteAdmin(uid) == 1) {
@@ -133,29 +198,16 @@ public class Owner extends User implements OwnerAccess {
     @Override
     public void showAllAdmin() {
         try {
-            int nameLen, emailLen, usernameLen, passwordLen;
-            nameLen = userRepository.maxNamaLength();
-            emailLen = userRepository.maxEmailLength();
-            usernameLen = userRepository.maxUsernameLength();
-            passwordLen = userRepository.maxPasswordLength();
+            List<Integer> CL = new ArrayList<Integer>();
+            CL.add(4);
+            CL.add(userRepository.maxNamaLength("Admin"));
+            CL.add(userRepository.maxEmailLength("Admin"));
+            CL.add(userRepository.maxUsernameLength("Admin"));
+            CL.add(userRepository.maxPasswordLength("Admin"));
+            CL.add(4);
             ResultSet rs = userRepository.selectAllAdmin();
-            String format = "| %04d | %-" + nameLen + "s | %-" + emailLen + "s | %-" + usernameLen + "s | %-" + passwordLen + "s |%n";
-            if (!rs.next()) {
-                System.out.println("Tidak Ada Admin!");
-            } else {
-                rs.previous();
-                for (int i = 0; i < nameLen + emailLen + usernameLen + passwordLen + 4 + 16; i++) {
-                    System.out.print("-");
-                }
-                System.out.println("");
-                while (rs.next()) {
-                    System.out.format(format, rs.getInt("UID"), rs.getString("Nama"), rs.getString("Email"), rs.getString("Username"), rs.getString("Password"));
-                }
-                for (int i = 0; i < nameLen + emailLen + usernameLen + passwordLen + 4 + 16; i++) {
-                    System.out.print("-");
-                }
-                System.out.println("");
-            }
+            UserTable ut = new UserTable(rs, CL);
+            ut.display();
         } catch (SQLException ex) {
             System.out.println(ex.getMessage());
         }
@@ -164,18 +216,26 @@ public class Owner extends User implements OwnerAccess {
     @Override
     public void showAllCustomer() {
         try {
+            List<Integer> CL = new ArrayList<Integer>();
+            CL.add(4);
+            CL.add(userRepository.maxNamaLength("Customer"));
+            CL.add(userRepository.maxEmailLength("Customer"));
+            CL.add(userRepository.maxUsernameLength("Customer"));
+            CL.add(userRepository.maxPasswordLength("Customer"));
+            CL.add(4);
             ResultSet rs = userRepository.selectAllCustomer();
-            while (rs.next()) {
-                System.out.println(rs.getInt("UID"));
-            }
-        } catch (SQLException ex) {
-            System.out.println(ex.getMessage());
+            UserTable ut = new UserTable(rs, CL);
+            ut.display();
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
         }
     }
 
     @Override
     public void addNewCustomer() {
-        userRepository.addUser(3);
+        if (userRepository.addUser(3)) {
+            System.out.println("Customer Telah Ditambahkan");
+        }
     }
 
     @Override
@@ -183,7 +243,7 @@ public class Owner extends User implements OwnerAccess {
         try {
             int uid;
             Scanner intScanner = new Scanner(System.in);
-            System.out.println("Masukkan UID Customer Yang Akana Dihapus");
+            System.out.println("Masukkan UID Customer Yang Akan Dihapus");
             System.out.print("~ ");
             uid = intScanner.nextInt();
             if (userRepository.deleteCustomer(uid) == 1) {
@@ -191,8 +251,8 @@ public class Owner extends User implements OwnerAccess {
             } else {
                 System.out.println("UID Yang Dimasukkan Salah");
             }
-        } catch (SQLException ex) {
-            System.out.println(ex.getMessage());
+        } catch (Exception ex) {
+            System.out.println(ex);
         }
     }
 

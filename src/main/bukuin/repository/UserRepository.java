@@ -67,11 +67,11 @@ public class UserRepository {
         roleName = getRoleName(roleID);
 
         if (roleName.equalsIgnoreCase("Owner")) {
-            user = new Owner(email, nama, email, username, password, roleID);
+            user = new Owner(UID, nama, email, username, password, roleID);
         } else if (roleName.equalsIgnoreCase("Admin")) {
-            user = new Admin(email, nama, email, username, password, roleID);
+            user = new Admin(UID, nama, email, username, password, roleID);
         } else if (roleName.equalsIgnoreCase("Customer")) {
-            user = new Customer(email, nama, email, username, password, roleID);
+            user = new Customer(UID, nama, email, username, password, roleID);
         }
 
         selectUser.close();
@@ -124,8 +124,8 @@ public class UserRepository {
 
     }
 
-    public int maxNamaLength() throws SQLException {
-        query = "SELECT max(char_length(nama)) FROM user";
+    public int maxNamaLength(String roleName) throws SQLException {
+        query = "SELECT max(char_length(user.nama)) FROM user, role WHERE user.roleid=role.id AND role.nama=\"" + roleName +"\"";
         ResultSet rs = DBConnection.getConnection().createStatement().executeQuery(query);
         if (rs.next()) {
             return rs.getInt(1);
@@ -133,26 +133,26 @@ public class UserRepository {
         return 0;
     }
 
-    public int maxEmailLength() throws SQLException {
-        query = "SELECT max(char_length(email)) FROM user";
+    public int maxEmailLength(String roleName) throws SQLException {
+        query = "SELECT max(char_length(user.email)) FROM user, role WHERE user.roleid=role.id AND role.nama=\"" + roleName +"\"";
         ResultSet rs = DBConnection.getConnection().createStatement().executeQuery(query);
         if (rs.next()) {
             return rs.getInt(1);
         }
         return 0;
     }
-    
-    public int maxUsernameLength() throws SQLException {
-        query = "SELECT max(char_length(username)) FROM user";
+
+    public int maxUsernameLength(String roleName) throws SQLException {
+        query = "SELECT max(char_length(user.username)) FROM user, role WHERE user.roleid=role.id AND role.nama=\"" + roleName +"\"";
         ResultSet rs = DBConnection.getConnection().createStatement().executeQuery(query);
         if (rs.next()) {
             return rs.getInt(1);
         }
         return 0;
     }
-    
-    public int maxPasswordLength() throws SQLException {
-        query = "SELECT max(char_length(password)) FROM user";
+
+    public int maxPasswordLength(String roleName) throws SQLException {
+        query = "SELECT max(char_length(user.password)) FROM user, role WHERE user.roleid=role.id AND role.nama=\"" + roleName +"\"";
         ResultSet rs = DBConnection.getConnection().createStatement().executeQuery(query);
         if (rs.next()) {
             return rs.getInt(1);
@@ -168,7 +168,7 @@ public class UserRepository {
     }
 
     public int deleteCustomer(int uid) throws SQLException {
-        query = "DELETE FROM user WHERE user.roleid=(SELECT DISTINCT roleid FROM user, role WHERE user.roleid=role.id AND role.nama=\"Custoemr\") AND uid=?";
+        query = "DELETE FROM user WHERE user.roleid=(SELECT DISTINCT roleid FROM user, role WHERE user.roleid=role.id AND role.nama=\"Customer\") AND uid=?";
         PreparedStatement stmt = DBConnection.getConnection().prepareStatement(query);
         stmt.setInt(1, uid);
         return stmt.executeUpdate();

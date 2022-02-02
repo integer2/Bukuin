@@ -14,25 +14,25 @@ import main.bukuin.exception.UsernameEmptyException;
 import main.bukuin.repository.UserRepository;
 
 public final class Login implements LoginValidation {
-    
+
     private String username;
     private String password;
     private boolean valid = false;
     private final UserRepository userRepository;
-    private final Scanner scanner;
     private User user;
-    
+
     public Login() {
         userRepository = new UserRepository();
-        scanner = new Scanner(System.in);
     }
-    
+
     public void run() {
-        System.out.print("Username : ");
-        username = scanner.nextLine();
-        System.out.print("Password : ");
-        password = scanner.nextLine();
         try {
+            Scanner scanner = new Scanner(System.in);
+            setValid(false);
+            System.out.print("Username : ");
+            username = scanner.nextLine();
+            System.out.print("Password : ");
+            password = scanner.nextLine();
             if (isUsernameValid(username) && isPasswordValid(password) && isAccountValid(user = userRepository.selectAccount(username, password))) {
                 setValid(true);
             }
@@ -40,29 +40,29 @@ public final class Login implements LoginValidation {
             System.out.println(e.getMessage());
         }
     }
-    
+
     public void setValid(boolean valid) {
         this.valid = valid;
     }
-    
+
     public boolean isValid() {
         return valid;
     }
-    
+
     public User getUser() {
         return this.user;
     }
-    
+
     @Override
-    public boolean isUsernameValid(String username) throws UsernameEmptyException{
+    public boolean isUsernameValid(String username) throws UsernameEmptyException {
         return UserValidation.isUsernameValid(username);
     }
-    
+
     @Override
     public boolean isPasswordValid(String password) throws UsernameEmptyException {
         return UserValidation.isPasswordValid(password);
     }
-    
+
     @Override
     public boolean isAccountValid(User user) throws SQLException, UserNotFoundException {
         return UserValidation.isAccountValid(user);

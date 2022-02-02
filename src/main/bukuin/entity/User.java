@@ -10,7 +10,7 @@ package main.bukuin.entity;
  * @author IchsanN
  */
 public abstract class User {
-    protected String UID;
+    protected int UID;
     protected String nama;
     protected String email;
     protected String username;
@@ -20,7 +20,7 @@ public abstract class User {
     public User() {
     }
 
-    public User(String UID, String nama, String email, String username, String password, int role) {
+    public User(int UID, String nama, String email, String username, String password, int role) {
         this.UID = UID;
         this.nama = nama;
         this.email = email;
@@ -29,11 +29,11 @@ public abstract class User {
         this.role = role;
     }
 
-    public String getUID() {
+    public int getUID() {
         return UID;
     }
 
-    public void setUID(String UID) {
+    public void setUID(int UID) {
         this.UID = UID;
     }
 

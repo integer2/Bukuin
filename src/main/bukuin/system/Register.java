@@ -20,17 +20,17 @@ public class Register implements RegisterValidation {
     }
 
     public void run() {
-        Scanner scanner = new Scanner(System.in);
-        System.out.print("Nama     : ");
-        user.setNama(scanner.nextLine());
-        System.out.print("Email    : ");
-        user.setEmail(scanner.nextLine());
-        System.out.print("Username : ");
-        user.setUsername(scanner.nextLine());
-        System.out.print("Password : ");
-        user.setPassword(scanner.nextLine());
-        user.setRole(3);
         try {
+            Scanner scanner = new Scanner(System.in);
+            System.out.print("Nama     : ");
+            user.setNama(scanner.nextLine());
+            System.out.print("Email    : ");
+            user.setEmail(scanner.nextLine());
+            System.out.print("Username : ");
+            user.setUsername(scanner.nextLine());
+            System.out.print("Password : ");
+            user.setPassword(scanner.nextLine());
+            user.setRole(3);
             if (isNameValid(user.getNama()) && isEmailValid(user.getEmail())) {
                 if (isEmailExist(user.getEmail()) && isUsernameExist(user.getUsername())) {
                     userRepository.save(user);

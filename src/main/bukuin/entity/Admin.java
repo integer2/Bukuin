@@ -14,7 +14,7 @@ public class Admin extends User implements AdminAccess {
     public Admin() {
     }
 
-    public Admin(String UID, String nama, String email, String username, String password, int role) {
+    public Admin(int UID, String nama, String email, String username, String password, int role) {
         super(UID, nama, email, username, password, role);
     }
 
