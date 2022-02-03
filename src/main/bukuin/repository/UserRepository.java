@@ -14,8 +14,6 @@ import main.bukuin.entity.Admin;
 import main.bukuin.entity.Customer;
 import main.bukuin.entity.Owner;
 import main.bukuin.entity.User;
-import main.bukuin.exception.EmailDuplicateException;
-import main.bukuin.exception.UsernameDuplicateException;
 import main.bukuin.util.UserValidation;
 
 /**

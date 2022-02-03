@@ -5,32 +5,85 @@
  */
 package main.bukuin.repository;
 
+import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import main.bukuin.db.DBConnection;
+import main.bukuin.entity.Book;
 
 /**
  *
  * @author IchsanN
  */
 public class BookRepository {
+
     String query;
-    public void save() {
-        
+
+    public int save(Book book) throws SQLException {
+        query = "INSERT INTO buku (KategoriID, Judul, Penulis, Penerbit, Tahun_Terbit) VALUES (?, ?, ?, ?, ?)";
+        PreparedStatement pstmt = DBConnection.getConnection().prepareStatement(query);
+        pstmt.setString(1, book.getKategoriID());
+        pstmt.setString(2, book.getJudul());
+        pstmt.setString(3, book.getPenulis());
+        pstmt.setString(4, book.getPenerbit());
+        pstmt.setString(5, book.getTahunTerbit());
+        return pstmt.executeUpdate();
     }
-    
+
+    public int delete(int id) throws SQLException {
+        query = "DELETE FROM buku WHERE id=?";
+        PreparedStatement pstmt = DBConnection.getConnection().prepareStatement(query);
+        pstmt.setInt(1, id);
+        return pstmt.executeUpdate();
+    }
+
     public ResultSet selectAll() throws SQLException {
         query = "SELECT * FROM buku";
         return DBConnection.getConnection().createStatement().executeQuery(query);
     }
-    
+
     public int getMaxLength(String column) throws SQLException {
-        query = "SELECT max(char_length("+column+")) FROM buku";
+        query = "SELECT max(char_length(" + column + ")) FROM buku";
         ResultSet rs = DBConnection.getConnection().createStatement().executeQuery(query);
-        if(rs.next()) {
+        if (rs.next()) {
             return rs.getInt(1);
         }
         return 0;
     }
+
+    public ResultSet selectCategory(String id) throws SQLException {
+        query = "SELECT * FROM Kategori_Buku WHERE id=?";
+        PreparedStatement pstmt = DBConnection.getConnection().prepareStatement(query);
+        pstmt.setString(1, id);
+        return pstmt.executeQuery();
+    }
     
+    public Book selectBook(int id) throws SQLException {
+        Book book = null;
+        query = "SELECT * FROM buku WHERE id=?";
+        PreparedStatement pstmt = DBConnection.getConnection().prepareStatement(query);
+        pstmt.setInt(1, id);
+        ResultSet rs = pstmt.executeQuery();
+        if(rs.next()) {
+            book = new Book(rs.getInt("ID"),
+                    rs.getString("KategoriID"),
+                    rs.getString("Judul"),
+                    rs.getString("Penulis"),
+                    rs.getString("Penerbit"),
+                    rs.getString("Tahun_Terbit"));
+        }
+        return book;
+    }
+
+    public int update(Book book) throws SQLException {
+        query = "UPDATE buku SET KategoriID=?, Judul=?, Penulis=?, Penerbit=?, Tahun_Terbit=? WHERE id=?";
+        PreparedStatement pstmt = DBConnection.getConnection().prepareStatement(query);
+        pstmt.setString(1, book.getKategoriID());
+        pstmt.setString(2, book.getJudul());
+        pstmt.setString(3, book.getPenulis());
+        pstmt.setString(4, book.getPenerbit());
+        pstmt.setString(5, book.getTahunTerbit());
+        pstmt.setInt(6, book.getId());
+        return pstmt.executeUpdate();
+    }
 }
