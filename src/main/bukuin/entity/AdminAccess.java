@@ -5,12 +5,14 @@
  */
 package main.bukuin.entity;
 
+import java.sql.SQLException;
+
 /**
  *
  * @author IchsanN
  */
 public interface AdminAccess {
-    public void showAllTransaction();
+    public void showAllTransaction() throws SQLException;
     public void showAllCustomer();
     public void showAllBook();
     public void addNewBook();

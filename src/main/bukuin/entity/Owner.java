@@ -12,15 +12,18 @@ import java.util.InputMismatchException;
 import java.util.List;
 import java.util.Scanner;
 import main.bukuin.repository.BookRepository;
+import main.bukuin.repository.PeminjamanRepository;
 import main.bukuin.repository.UserRepository;
 import main.bukuin.tablemaker.BookTable;
+import main.bukuin.tablemaker.PeminjamanTable;
 import main.bukuin.tablemaker.UserTable;
 import main.bukuin.util.BookValidation;
 
 public class Owner extends User implements OwnerAccess {
 
-    static UserRepository userRepository = new UserRepository();
-    static BookRepository bookRepository = new BookRepository();
+    UserRepository userRepository = new UserRepository();
+    BookRepository bookRepository = new BookRepository();
+    PeminjamanRepository peminjamanRepository = new PeminjamanRepository();
 
     public Owner() {
     }
@@ -59,11 +62,11 @@ public class Owner extends User implements OwnerAccess {
                     break;
                 case "4":
                     System.out.println("");
-                    menuKelolaBuku();
+                    showAllTransaction();
                     break;
                 case "5":
                     System.out.println("");
-                    System.out.println("opsi");
+                    
                     break;
                 case "0":
                     System.out.print("Apakah Anda Yakin Ingin \"Logout\" ? (Y/N) : ");
@@ -222,7 +225,20 @@ public class Owner extends User implements OwnerAccess {
 
     @Override
     public void showAllTransaction() {
-
+        try {
+            ResultSet rs = peminjamanRepository.selectAll();
+            List<Integer> CL = new ArrayList<>();
+            CL.add(peminjamanRepository.getMaxLength("ID"));
+            CL.add(peminjamanRepository.getMaxLength("UID"));
+            CL.add(peminjamanRepository.getMaxLength("BukuID"));
+            CL.add(peminjamanRepository.getMaxLength("Tanggal_Peminjaman"));
+            CL.add(peminjamanRepository.getMaxLength("Tanggal_Berakhir"));
+            CL.add(peminjamanRepository.getMaxLength("Status"));
+            PeminjamanTable table = new PeminjamanTable(rs, CL);
+            table.display();
+        } catch (SQLException e) {
+            System.out.println(e.getMessage());
+        }
     }
 
     @Override
@@ -234,12 +250,12 @@ public class Owner extends User implements OwnerAccess {
     public void showAllAdmin() {
         try {
             List<Integer> CL = new ArrayList<>();
-            CL.add(4);
+            CL.add(userRepository.getMaxLength("uid", "Admin"));
             CL.add(userRepository.getMaxLength("nama", "Admin"));
             CL.add(userRepository.getMaxLength("email", "Admin"));
             CL.add(userRepository.getMaxLength("username", "Admin"));
             CL.add(userRepository.getMaxLength("password", "Admin"));
-            CL.add(4);
+            CL.add(userRepository.getMaxLength("tanggal_dibuat", "Admin"));
             ResultSet rs = userRepository.selectAll("Admin");
             UserTable ut = new UserTable(rs, CL);
             ut.display();
@@ -252,12 +268,12 @@ public class Owner extends User implements OwnerAccess {
     public void showAllCustomer() {
         try {
             List<Integer> CL = new ArrayList<>();
-            CL.add(4);
+            CL.add(userRepository.getMaxLength("uid", "Customer"));
             CL.add(userRepository.getMaxLength("nama", "Customer"));
             CL.add(userRepository.getMaxLength("email", "Customer"));
             CL.add(userRepository.getMaxLength("username", "Customer"));
             CL.add(userRepository.getMaxLength("password", "Customer"));
-            CL.add(4);
+            CL.add(userRepository.getMaxLength("tanggal_dibuat", "Customer"));
             ResultSet rs = userRepository.selectAll("Customer");
             UserTable ut = new UserTable(rs, CL);
             ut.display();

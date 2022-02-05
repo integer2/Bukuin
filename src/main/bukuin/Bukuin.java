@@ -5,14 +5,19 @@
  */
 package main.bukuin;
 
+import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
 import main.bukuin.db.DBConnection;
 import main.bukuin.entity.Book;
 import main.bukuin.entity.Owner;
 import main.bukuin.repository.BookRepository;
+import main.bukuin.repository.PeminjamanRepository;
 import main.bukuin.system.Login;
 import main.bukuin.system.Register;
+import main.bukuin.tablemaker.PeminjamanTable;
 
 public class Bukuin {
 
