@@ -10,9 +10,9 @@ import java.sql.SQLException;
 import java.sql.PreparedStatement;
 import java.util.Scanner;
 import main.bukuin.db.DBConnection;
-import main.bukuin.entity.Admin;
-import main.bukuin.entity.Customer;
-import main.bukuin.entity.Owner;
+import main.bukuin.model.Admin;
+import main.bukuin.model.Customer;
+import main.bukuin.model.Owner;
 import main.bukuin.entity.User;
 import main.bukuin.util.UserValidation;
 
@@ -39,8 +39,15 @@ public class UserRepository {
         }
     }
 
-    public void update() {
-
+    public int update(User user) throws SQLException {
+        query = "UPDATE user SET nama=?, email=?, username=?, password=? WHERE uid=?";
+        PreparedStatement ps = DBConnection.getConnection().prepareStatement(query);
+        ps.setString(1, user.getNama());
+        ps.setString(2, user.getEmail());
+        ps.setString(3, user.getUsername());
+        ps.setString(4, user.getPassword());
+        ps.setInt(5, user.getUID());
+        return ps.executeUpdate();
     }
 
     public User selectAccount(String username, String password) throws SQLException {
@@ -107,9 +114,9 @@ public class UserRepository {
         }
         return rs.getString(1);
     }
-    
+
     public ResultSet selectAll(String roleName) throws SQLException {
-        query = "SELECT UID, user.nama, email, username, password, tanggal_dibuat FROM user, role WHERE user.roleid=role.id AND role.nama=\""+roleName+"\"";
+        query = "SELECT UID, user.nama, email, username, password, tanggal_dibuat FROM user, role WHERE user.roleid=role.id AND role.nama=\"" + roleName + "\"";
         return DBConnection.getConnection().createStatement().executeQuery(query);
     }
 

@@ -9,14 +9,15 @@ package main.bukuin.entity;
  *
  * @author IchsanN
  */
-public abstract class User {
+public class User {
+
     protected int UID;
     protected String nama;
     protected String email;
     protected String username;
     protected String password;
     protected int role;
-    
+
     public User() {
     }
 
@@ -76,8 +77,4 @@ public abstract class User {
     public void setRole(int role) {
         this.role = role;
     }
-    
-    public abstract void menu();
-    
-    public abstract void profile();
 }

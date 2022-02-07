@@ -3,16 +3,12 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-package main.bukuin.entity;
+package main.bukuin.model;
 
 /**
  *
  * @author IchsanN
  */
-public interface OwnerAccess extends AdminAccess {
-    void showAllAdmin();
-    void addNewAdmin();
-    void deleteAdmin();
-    void addNewCustomer();
-    void deleteCustomer();
+public interface CustomerAccess {
+    
 }

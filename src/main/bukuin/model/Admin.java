@@ -3,13 +3,15 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-package main.bukuin.entity;
+package main.bukuin.model;
+
+import main.bukuin.entity.User;
 
 /**
  *
  * @author IchsanN
  */
-public class Admin extends User implements AdminAccess {
+public class Admin extends AbstractUser implements AdminAccess {
 
     public Admin() {
     }

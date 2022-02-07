@@ -3,7 +3,7 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-package main.bukuin.entity;
+package main.bukuin.model;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -11,6 +11,10 @@ import java.util.ArrayList;
 import java.util.InputMismatchException;
 import java.util.List;
 import java.util.Scanner;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import main.bukuin.entity.Book;
+import main.bukuin.entity.User;
 import main.bukuin.repository.BookRepository;
 import main.bukuin.repository.PeminjamanRepository;
 import main.bukuin.repository.UserRepository;
@@ -19,7 +23,7 @@ import main.bukuin.tablemaker.PeminjamanTable;
 import main.bukuin.tablemaker.UserTable;
 import main.bukuin.util.BookValidation;
 
-public class Owner extends User implements OwnerAccess {
+public class Owner extends AbstractUser implements OwnerAccess {
 
     UserRepository userRepository = new UserRepository();
     BookRepository bookRepository = new BookRepository();
@@ -66,7 +70,7 @@ public class Owner extends User implements OwnerAccess {
                     break;
                 case "5":
                     System.out.println("");
-                    
+                    profile();
                     break;
                 case "0":
                     System.out.print("Apakah Anda Yakin Ingin \"Logout\" ? (Y/N) : ");
@@ -243,7 +247,51 @@ public class Owner extends User implements OwnerAccess {
 
     @Override
     public void profile() {
-        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+        Scanner scan = new Scanner(System.in);
+        String menu;
+        do {
+            System.out.println("UID      : " + this.getUID());
+            System.out.println("Nama     : " + this.getNama());
+            System.out.println("Email    : " + this.getEmail());
+            System.out.println("Username : " + this.getUsername());
+            System.out.println("Password : " + this.getPassword());
+            System.out.println("");
+            System.out.println("1. Ubah Password");
+            System.out.println("2. Kembali");
+            System.out.print("Masukkan Pilihan : ");
+            menu = scan.nextLine();
+            switch (menu) {
+                case "1":
+                    System.out.println("");
+                    updatePassword();
+                    System.out.println("");
+                    break;
+                case "2":
+                    break;
+                default:
+                    System.out.println("Masukkan Salah!");
+            }
+        } while (!menu.equals("2"));
+    }
+
+    public void updatePassword() {
+        Scanner scan = new Scanner(System.in);
+        String newPass;
+        System.out.println("Kosongkan Untuk Batal");
+        System.out.print("Password Baru     : ");
+        newPass = scan.nextLine();
+        if (!"".equals(newPass)) {
+            try {
+                this.setPassword(newPass);
+                if (userRepository.update(this) == 1) {
+                    System.out.println("Update Berhasil");
+                } else {
+                    System.out.println("Update Gagal");
+                }
+            } catch (SQLException ex) {
+                System.out.println(ex.getMessage());
+            }
+        }
     }
 
     @Override

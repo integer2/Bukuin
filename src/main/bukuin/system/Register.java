@@ -2,7 +2,7 @@ package main.bukuin.system;
 
 import java.sql.SQLException;
 import java.util.Scanner;
-import main.bukuin.entity.Customer;
+import main.bukuin.model.Customer;
 import main.bukuin.entity.User;
 import main.bukuin.exception.EmailDuplicateException;
 import main.bukuin.exception.UsernameDuplicateException;

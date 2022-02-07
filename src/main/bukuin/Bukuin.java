@@ -5,19 +5,12 @@
  */
 package main.bukuin;
 
-import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Scanner;
 import main.bukuin.db.DBConnection;
-import main.bukuin.entity.Book;
-import main.bukuin.entity.Owner;
-import main.bukuin.repository.BookRepository;
-import main.bukuin.repository.PeminjamanRepository;
 import main.bukuin.system.Login;
+import main.bukuin.system.LoginSession;
 import main.bukuin.system.Register;
-import main.bukuin.tablemaker.PeminjamanTable;
 
 public class Bukuin {
 
@@ -26,6 +19,7 @@ public class Bukuin {
             String menu;
             Register register = new Register();
             Login login = new Login();
+            LoginSession loginSession;
             do {
                 Scanner scan = new Scanner(System.in);
                 System.out.println("1. Login");
@@ -40,7 +34,8 @@ public class Bukuin {
                         login.run();
                         if (login.isValid()) {
                             System.out.println("");
-                            login.getUser().menu();
+                            loginSession = new LoginSession(login.getUser());
+                            loginSession.run();
                         }
                         break;
                     case "2":
