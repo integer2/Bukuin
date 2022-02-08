@@ -6,19 +6,19 @@
 package main.bukuin.system;
 
 import main.bukuin.entity.User;
-import main.bukuin.model.AbstractUser;
+import main.bukuin.model.UserAccessSystem;
 
 /**
  *
  * @author IchsanN
  */
 public class LoginSession {
-    private AbstractUser aUser;
+    private UserAccessSystem user;
     
     public LoginSession(User user) {
-        aUser = (AbstractUser) user;
+        this.user = (UserAccessSystem) user;
     }
     public void run() {
-        aUser.menu();
+        user.menu();
     }
 }

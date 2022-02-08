@@ -18,7 +18,7 @@ import java.util.logging.Logger;
  *
  * @author IchsanN
  */
-public class UserTable extends AbstrackTableMaker{
+public class UserTable extends AbstrackTableMaker {
 
     public UserTable(ResultSet rs, List<Integer> CL) throws SQLException {
         super(rs, CL);
@@ -34,14 +34,20 @@ public class UserTable extends AbstrackTableMaker{
             columnName.add(metaData.getColumnName(i));
         }
 
-        String headerFormat = "| %-" + (CL.get(0).toString().length() + 3) + "s | %-" + CL.get(1) + "s | %-" + CL.get(2) + "s | %-" + CL.get(3) + "s | %-" + CL.get(4) + "s | %-" + CL.get(5) + "s |%n";
-        String format = "| %0" + (CL.get(0).toString().length() + 3) + "d | %-" + CL.get(1) + "s | %-" + CL.get(2) + "s | %-" + CL.get(3) + "s | %-" + CL.get(4) + "s | %-" + CL.get(5) + "s |%n";
+        String headerFormat = "| %-" + CL.get(0) + "s | %-" + CL.get(1) + "s | %-" + CL.get(2) + "s | %-" + CL.get(3) + "s | %-" + CL.get(4) + "s |%n";
+        String format = "| %-" + CL.get(0) + "s | %-" + CL.get(1) + "s | %-" + CL.get(2) + "s | %-" + CL.get(3) + "s | %-" + CL.get(4) + "s |%n";
 
         System.out.println(rowVert);
         System.out.format(headerFormat, columnName.toArray());
         System.out.println(rowVert);
+        List<String> rowValue = new ArrayList<>();
+        
         while (rs.next()) {
-            System.out.format(format, rs.getInt("UID"), rs.getString("Nama"), rs.getString("Email"), rs.getString("Username"), rs.getString("Password"), rs.getDate("Tanggal_Dibuat").toString());
+            for (int i = 1; i <= columnCount; i++) {
+                rowValue.add(rs.getString(i));
+            }
+            System.out.format(format, rowValue.toArray());
+            rowValue.clear();
         }
         System.out.println(rowVert);
     }

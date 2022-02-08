@@ -37,10 +37,12 @@ public class Bukuin {
                             loginSession = new LoginSession(login.getUser());
                             loginSession.run();
                         }
+                        System.out.println("");
                         break;
                     case "2":
                         System.out.println("");
                         register.run();
+                        System.out.println("");
                         break;
                     case "3":
                         break;
@@ -48,8 +50,9 @@ public class Bukuin {
                         break;
                     default:
                         System.out.println("Masukkan Salah!");
+                        System.out.println("");
+                        break;
                 }
-                System.out.println("");
             } while (!"0".equals(menu));
         }
     }

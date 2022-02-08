@@ -11,7 +11,7 @@ import main.bukuin.entity.User;
  *
  * @author IchsanN
  */
-public class Customer extends AbstractUser {
+public class Customer extends UserAccessSystem {
 
     public Customer() {
     }
