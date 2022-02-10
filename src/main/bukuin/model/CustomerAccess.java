@@ -10,5 +10,9 @@ package main.bukuin.model;
  * @author IchsanN
  */
 public interface CustomerAccess {
-    
+    public void daftarBuku();
+    public void pinjamBuku();
+    public void updateNama();
+    public void updateEmail();
+    public void updateUsername();
 }

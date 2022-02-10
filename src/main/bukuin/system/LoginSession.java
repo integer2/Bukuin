@@ -6,17 +6,17 @@
 package main.bukuin.system;
 
 import main.bukuin.entity.User;
-import main.bukuin.model.UserAccessSystem;
+import main.bukuin.model.UserService;
 
 /**
  *
  * @author IchsanN
  */
 public class LoginSession {
-    private UserAccessSystem user;
+    private final UserService user;
     
     public LoginSession(User user) {
-        this.user = (UserAccessSystem) user;
+        this.user = (UserService) user;
     }
     public void run() {
         user.menu();
