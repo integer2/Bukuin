@@ -27,6 +27,9 @@ public abstract class AbstrackTableMaker {
     protected final String PL = "+";
     protected List<Integer> CL;
 
+    public AbstrackTableMaker() {
+    }
+
     public AbstrackTableMaker(ResultSet rs, List<Integer> CL) throws SQLException {
         this.rs = rs;
         this.CL = CL;
@@ -34,13 +37,20 @@ public abstract class AbstrackTableMaker {
         columnCount = metaData.getColumnCount();
     }
 
-    protected void setCL() {
+    public void setRs(ResultSet rs) throws SQLException {
+        this.rs = rs;
+        metaData = rs.getMetaData();
+        columnCount = metaData.getColumnCount();
+    }
+
+    public void setCL(List<Integer> CL) {
         try {
             for (int i = 1; i <= columnCount; i++) {
                 if (metaData.getColumnName(i).length() > CL.get(i - 1)) {
                     CL.set(i - 1, metaData.getColumnName(i).length());
                 }
             }
+            this.CL = CL;
         } catch (Exception e) {
             System.out.println(e.getMessage());
         }

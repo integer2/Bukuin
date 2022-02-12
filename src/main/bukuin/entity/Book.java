@@ -5,6 +5,8 @@
  */
 package main.bukuin.entity;
 
+import java.util.ArrayList;
+
 /**
  *
  * @author IchsanN
@@ -77,12 +79,16 @@ public class Book {
     public void setTahunTerbit(String tahunTerbit) {
         this.tahunTerbit = tahunTerbit;
     }
-    
+
     public void display() {
         System.out.println("Kategori ID : " + kategoriID);
         System.out.println("Judul       : " + judul);
         System.out.println("Penulis     : " + penulis);
         System.out.println("Penerbit    : " + penerbit);
         System.out.println("Tahun Terbit: " + tahunTerbit);
+    }
+
+    public Object[] toArray() {
+        return new Object[]{id, kategoriID, judul, penulis, penerbit, tahunTerbit};
     }
 }

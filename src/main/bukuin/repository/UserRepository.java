@@ -104,7 +104,7 @@ public class UserRepository {
     }
 
     public String getRoleName(int roleId) throws SQLException {
-        query = "SELECT role.nama FROM role, user WHERE user.RoleId=? && role.id=?";
+        query = "SELECT role.nama FROM role, user WHERE user.RoleId=? AND role.id=?";
         PreparedStatement selectRoleName = DBConnection.getConnection().prepareStatement(query);
         selectRoleName.setInt(1, roleId);
         selectRoleName.setInt(2, roleId);

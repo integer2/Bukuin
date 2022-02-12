@@ -26,7 +26,7 @@ public class UserTable extends AbstrackTableMaker {
 
     @Override
     public void display() throws SQLException {
-        setCL();
+        setCL(this.CL);
         setWidth();
         setRowVert();
         List<String> columnName = new ArrayList<>();

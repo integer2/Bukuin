@@ -8,6 +8,7 @@ package main.bukuin.repository;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import main.bukuin.db.DBConnection;
 import main.bukuin.entity.Book;
 
@@ -37,6 +38,54 @@ public class BookRepository {
         return pstmt.executeUpdate();
     }
 
+    public ResultSet cari(Book book) throws SQLException {
+        query = "SELECT * FROM buku WHERE ";
+        Object[] arrB = book.toArray();
+        boolean isNewSearch = false;
+
+        // Membuat WHERE Clause query
+        for (int i = arrB.length - 4; i < arrB.length; i++) {
+            if (!arrB[i].equals("") && i > arrB.length - 4 && isNewSearch) {
+                query += " AND ";
+                isNewSearch = true;
+            }
+
+            if (!book.getJudul().equals("") && i == 2) {
+                query += "judul LIKE ?";
+                isNewSearch = true;
+            }
+
+            if (!book.getPenulis().equals("") && i == 3) {
+                query += "penulis LIKE ?";
+                isNewSearch = true;
+            }
+
+            if (!book.getPenerbit().equals("") && i == 4) {
+                query += "penerbit LIKE ?";
+                isNewSearch = true;
+            }
+
+            if (!book.getTahunTerbit().equals("") && i == 5) {
+                query += "tahun_terbit LIKE ?";
+                isNewSearch = true;
+            }
+        }
+
+        // Array Penampung Sementara
+        ArrayList<String> tempArr = new ArrayList();
+        PreparedStatement pstmt = DBConnection.getConnection().prepareStatement(query);
+        for (int i = arrB.length - 4; i < arrB.length; i++) {
+            if (!arrB[i].equals("")) {
+                tempArr.add((String) arrB[i]);
+            }
+        }
+        // Set Prepared Statement
+        for (int i = 1; i <= tempArr.size(); i++) {
+            pstmt.setString(i, "%" + tempArr.get(i - 1) + "%");
+        }
+        return pstmt.executeQuery();
+    }
+
     public ResultSet selectAll() throws SQLException {
         query = "SELECT * FROM buku";
         return DBConnection.getConnection().createStatement().executeQuery(query);
@@ -57,14 +106,14 @@ public class BookRepository {
         pstmt.setString(1, id);
         return pstmt.executeQuery();
     }
-    
+
     public Book selectBook(int id) throws SQLException {
         Book book = null;
         query = "SELECT * FROM buku WHERE id=?";
         PreparedStatement pstmt = DBConnection.getConnection().prepareStatement(query);
         pstmt.setInt(1, id);
         ResultSet rs = pstmt.executeQuery();
-        if(rs.next()) {
+        if (rs.next()) {
             book = new Book(rs.getInt("ID"),
                     rs.getString("KategoriID"),
                     rs.getString("Judul"),

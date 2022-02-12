@@ -16,13 +16,16 @@ import java.util.List;
  */
 public class BookTable extends AbstrackTableMaker {
 
+    public BookTable() {
+    }
+
     public BookTable(ResultSet rs, List<Integer> CL) throws SQLException {
         super(rs, CL);
     }
 
     @Override
     public void display() throws SQLException {
-        setCL();
+        setCL(this.CL);
         setWidth();
         setRowVert();
         

@@ -5,8 +5,15 @@
  */
 package main.bukuin.model;
 
+import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import main.bukuin.entity.Book;
+import main.bukuin.tablemaker.BookTable;
 import main.bukuin.util.UserValidation;
 
 /**
@@ -14,6 +21,9 @@ import main.bukuin.util.UserValidation;
  * @author IchsanN
  */
 public class Customer extends UserService implements CustomerAccess {
+
+    private final BookTable bookTable = new BookTable();
+    private final List<Integer> bookCL = new ArrayList<>();
 
     public Customer() {
     }
@@ -37,7 +47,7 @@ public class Customer extends UserService implements CustomerAccess {
             switch (menu) {
                 case "1":
                     System.out.println("");
-                    daftarBuku();
+                    daftarPinjaman();
                     System.out.println("");
                     break;
                 case "2":
@@ -104,12 +114,90 @@ public class Customer extends UserService implements CustomerAccess {
 
     @Override
     public void pinjamBuku() {
-        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+        Scanner scan = new Scanner(System.in);
+        ResultSet setBuku = null;
+        String menu;
+        do {
+            daftarBuku(setBuku);
+            System.out.println("1. Cari Buku");
+            System.out.println("2. Tampilkan Semua Buku");
+            System.out.println("3. Pinjam");
+            System.out.print("Masukkan Pilihan : ");
+            menu = scan.nextLine();
+            switch (menu) {
+                case "1":
+                    System.out.println("");
+                    setBuku = cariBuku();
+                    System.out.println("");
+                    break;
+                case "2":
+                    break;
+                case "3":
+                    break;
+                case "0":
+                    break;
+                default:
+                    System.out.println("Masukkan Salah");
+                    System.out.println("");
+                    break;
+            }
+        } while (!menu.equals("0"));
     }
 
     @Override
-    public void daftarBuku() {
-        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+    public void daftarPinjaman() {
+
+    }
+
+    @Override
+    public void daftarBuku(ResultSet setBuku) {
+        if (setBuku != null) {
+            try {
+                bookCL.clear();
+                bookCL.add(bookRepository.getMaxLength("ID"));
+                bookCL.add(bookRepository.getMaxLength("KategoriID"));
+                bookCL.add(bookRepository.getMaxLength("Judul"));
+                bookCL.add(bookRepository.getMaxLength("Penulis"));
+                bookCL.add(bookRepository.getMaxLength("Penerbit"));
+                bookCL.add(bookRepository.getMaxLength("Tahun_Terbit"));
+                bookTable.setRs(setBuku);
+                bookTable.setCL(bookCL);
+                bookTable.display();
+            } catch (SQLException e) {
+                System.out.println(e.getMessage());
+            }
+        }
+    }
+
+    @Override
+    public ResultSet cariBuku() {
+        Scanner scan = new Scanner(System.in);
+        Book book = new Book();
+        boolean cancel = true; // trigger batal
+        System.out.println("Kosongkan Untuk SKIP");
+        System.out.print("Judul        : ");
+        book.setJudul(scan.nextLine());
+        System.out.print("Penulis      : ");
+        book.setPenulis(scan.nextLine());
+        System.out.print("Penerbit     : ");
+        book.setPenerbit(scan.nextLine());
+        System.out.print("Tahun Terbit : ");
+        book.setTahunTerbit(scan.nextLine());
+
+        Object[] tempArr = book.toArray();
+
+        for (int i = tempArr.length - 4; i < tempArr.length; i++) {
+            if (!tempArr.equals("")) {
+                cancel = false;
+                break;
+            }
+        }
+        try {
+            return (cancel ? null : bookRepository.cari(book));
+        } catch (SQLException ex) {
+            System.out.println(ex.getMessage());
+        }
+        return null;
     }
 
     @Override
