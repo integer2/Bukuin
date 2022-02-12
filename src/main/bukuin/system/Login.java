@@ -8,7 +8,10 @@ package main.bukuin.system;
 import main.bukuin.util.UserValidation;
 import java.sql.SQLException;
 import java.util.Scanner;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import main.bukuin.entity.User;
+import main.bukuin.exception.PasswordEmptyException;
 import main.bukuin.exception.UserNotFoundException;
 import main.bukuin.exception.UsernameEmptyException;
 import main.bukuin.repository.UserRepository;
@@ -59,7 +62,7 @@ public final class Login implements LoginValidation {
     }
 
     @Override
-    public boolean isPasswordValid(String password) throws UsernameEmptyException {
+    public boolean isPasswordValid(String password) throws PasswordEmptyException, Exception {
         return UserValidation.isPasswordValid(password);
     }
 

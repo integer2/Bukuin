@@ -29,9 +29,12 @@ public class UserValidation {
         return true;
     }
 
-    public static boolean isPasswordValid(String password) throws PasswordEmptyException {
+    public static boolean isPasswordValid(String password) throws PasswordEmptyException, Exception {
         if ("".equals(password)) {
             throw new PasswordEmptyException();
+        }
+        if(password.length() < 8) {
+            throw new Exception("Password Tidak Boleh Kurang dari 8 Karakter");
         }
         return true;
     }

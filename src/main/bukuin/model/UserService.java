@@ -52,7 +52,7 @@ public abstract class UserService extends User {
         newPass = scan.nextLine();
         if (!"".equals(newPass)) {
             try {
-                UserValidation.isPasswordValid(password);
+                UserValidation.isPasswordValid(newPass);
                 oldPass = this.getPassword();
                 this.setPassword(newPass);
                 if (userRepository.update(this) == 1) {
@@ -61,7 +61,7 @@ public abstract class UserService extends User {
                     System.out.println("Update Gagal");
                     this.setPassword(oldPass);
                 }
-            } catch (SQLException ex) {
+            } catch (Exception ex) {
                 System.out.println(ex.getMessage());
             }
         }

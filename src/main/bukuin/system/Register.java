@@ -62,7 +62,7 @@ public class Register implements RegisterValidation {
     }
 
     @Override
-    public boolean isPasswordValid(String password) {
+    public boolean isPasswordValid(String password) throws Exception {
         return UserValidation.isPasswordValid(password);
     }
 
