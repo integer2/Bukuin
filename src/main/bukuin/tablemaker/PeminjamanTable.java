@@ -22,7 +22,7 @@ public class PeminjamanTable extends AbstrackTableMaker {
 
     @Override
     public void display() throws SQLException {
-        setCL(this.CL);
+        setCL();
         setWidth();
         setRowVert();
         List<String> columnName = new ArrayList<>();

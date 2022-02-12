@@ -22,9 +22,6 @@ import main.bukuin.util.UserValidation;
  */
 public class Customer extends UserService implements CustomerAccess {
 
-    private final BookTable bookTable = new BookTable();
-    private final List<Integer> bookCL = new ArrayList<>();
-
     public Customer() {
     }
 
@@ -119,18 +116,18 @@ public class Customer extends UserService implements CustomerAccess {
         String menu;
         do {
             daftarBuku(setBuku);
-            System.out.println("1. Cari Buku");
-            System.out.println("2. Tampilkan Semua Buku");
+            System.out.println("1. Tampilkan Semua Buku");
+            System.out.println("2. Cari Buku");
             System.out.println("3. Pinjam");
             System.out.print("Masukkan Pilihan : ");
             menu = scan.nextLine();
             switch (menu) {
                 case "1":
+                    break;
+                case "2":
                     System.out.println("");
                     setBuku = cariBuku();
                     System.out.println("");
-                    break;
-                case "2":
                     break;
                 case "3":
                     break;
@@ -153,16 +150,18 @@ public class Customer extends UserService implements CustomerAccess {
     public void daftarBuku(ResultSet setBuku) {
         if (setBuku != null) {
             try {
-                bookCL.clear();
-                bookCL.add(bookRepository.getMaxLength("ID"));
-                bookCL.add(bookRepository.getMaxLength("KategoriID"));
-                bookCL.add(bookRepository.getMaxLength("Judul"));
-                bookCL.add(bookRepository.getMaxLength("Penulis"));
-                bookCL.add(bookRepository.getMaxLength("Penerbit"));
-                bookCL.add(bookRepository.getMaxLength("Tahun_Terbit"));
-                bookTable.setRs(setBuku);
-                bookTable.setCL(bookCL);
-                bookTable.display();
+                if (setBuku.next()) {
+                    setBuku.beforeFirst();
+                    List<Integer> CL = new ArrayList<>();
+                    CL.add(bookRepository.getMaxLength("ID"));
+                    CL.add(bookRepository.getMaxLength("KategoriID"));
+                    CL.add(bookRepository.getMaxLength("Judul"));
+                    CL.add(bookRepository.getMaxLength("Penulis"));
+                    CL.add(bookRepository.getMaxLength("Penerbit"));
+                    CL.add(bookRepository.getMaxLength("Tahun_Terbit"));
+                    BookTable bookTable = new BookTable(setBuku, CL);
+                    bookTable.display();
+                }
             } catch (SQLException e) {
                 System.out.println(e.getMessage());
             }
@@ -187,13 +186,16 @@ public class Customer extends UserService implements CustomerAccess {
         Object[] tempArr = book.toArray();
 
         for (int i = tempArr.length - 4; i < tempArr.length; i++) {
-            if (!tempArr.equals("")) {
+            if (!tempArr[i].equals("")) {
                 cancel = false;
                 break;
             }
         }
         try {
-            return (cancel ? null : bookRepository.cari(book));
+            if (cancel) {
+                return null;
+            }
+            return bookRepository.cari(book);
         } catch (SQLException ex) {
             System.out.println(ex.getMessage());
         }

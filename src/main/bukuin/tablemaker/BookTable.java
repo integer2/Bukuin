@@ -25,10 +25,10 @@ public class BookTable extends AbstrackTableMaker {
 
     @Override
     public void display() throws SQLException {
-        setCL(this.CL);
+        setCL();
         setWidth();
         setRowVert();
-        
+
         List<String> columnName = new ArrayList<>();
         for (int i = 1; i <= columnCount; i++) {
             columnName.add(metaData.getColumnName(i));
@@ -44,6 +44,7 @@ public class BookTable extends AbstrackTableMaker {
             System.out.format(format, rs.getInt("ID"), rs.getString("KategoriID"), rs.getString("Judul"), rs.getString("Penulis"), rs.getString("Penerbit"), rs.getInt("Tahun_Terbit"));
         }
         System.out.println(rowVert);
+        rs.beforeFirst();
     }
 
 }
