@@ -59,7 +59,7 @@ public class Owner extends UserService implements OwnerAccess, AdminAccess {
                     break;
                 case "4":
                     System.out.println("");
-                    showAllTransaction();
+                    showAllTransactions();
                     System.out.println("");
                     break;
                 case "5":
@@ -132,7 +132,7 @@ public class Owner extends UserService implements OwnerAccess, AdminAccess {
             switch (menu) {
                 case "1":
                     System.out.println("");
-                    showAllCustomer();
+                    showAllCustomers();
                     System.out.println("");
                     break;
                 case "2":
@@ -169,7 +169,7 @@ public class Owner extends UserService implements OwnerAccess, AdminAccess {
             switch (menu) {
                 case "1":
                     System.out.println("");
-                    showAllBook();
+                    showAllBooks();
                     System.out.println("");
                     break;
                 case "2":
@@ -299,7 +299,7 @@ public class Owner extends UserService implements OwnerAccess, AdminAccess {
     }
 
     @Override
-    public void showAllTransaction() {
+    public void showAllTransactions() {
         try {
             ResultSet rs = peminjamanRepository.selectAll();
             List<Integer> CL = new ArrayList<>();
@@ -317,7 +317,7 @@ public class Owner extends UserService implements OwnerAccess, AdminAccess {
     }
 
     @Override
-    public void showAllCustomer() {
+    public void showAllCustomers() {
         try {
             List<Integer> CL = new ArrayList<>();
             CL.add(userRepository.getMaxLength("uid", "Customer"));
@@ -334,7 +334,7 @@ public class Owner extends UserService implements OwnerAccess, AdminAccess {
     }
 
     @Override
-    public void showAllBook() {
+    public void showAllBooks() {
         try {
             ResultSet rs = bookRepository.selectAll();
             List<Integer> CL = new ArrayList<>();

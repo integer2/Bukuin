@@ -122,14 +122,22 @@ public class Customer extends UserService implements CustomerAccess {
             System.out.print("Masukkan Pilihan : ");
             menu = scan.nextLine();
             switch (menu) {
-                case "1":
-                    break;
+                case "1": {
+                    try {
+                        setBuku = bookRepository.selectAll();
+                    } catch (SQLException ex) {
+                        System.out.println(ex.getMessage());
+                    }
+                    System.out.println("");
+                }
+                break;
                 case "2":
                     System.out.println("");
                     setBuku = cariBuku();
                     System.out.println("");
                     break;
                 case "3":
+                    pinjam();
                     break;
                 case "0":
                     break;
@@ -139,6 +147,10 @@ public class Customer extends UserService implements CustomerAccess {
                     break;
             }
         } while (!menu.equals("0"));
+    }
+    
+    public void pinjam() {
+        Scanner scan = new Scanner(System.in);
     }
 
     @Override
