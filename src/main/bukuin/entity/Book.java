@@ -81,11 +81,14 @@ public class Book {
     }
 
     public void display() {
+        System.out.println("=========================================");
+        System.out.println("ID          : " + id);
         System.out.println("Kategori ID : " + kategoriID);
         System.out.println("Judul       : " + judul);
         System.out.println("Penulis     : " + penulis);
         System.out.println("Penerbit    : " + penerbit);
         System.out.println("Tahun Terbit: " + tahunTerbit);
+        System.out.println("=========================================");
     }
 
     public Object[] toArray() {

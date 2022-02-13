@@ -5,9 +5,12 @@
  */
 package main.bukuin.repository;
 
+import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import main.bukuin.db.DBConnection;
+import main.bukuin.entity.Book;
+import main.bukuin.entity.User;
 
 /**
  *
@@ -29,5 +32,24 @@ public class PeminjamanRepository {
             return rs.getInt(1);
         }
         return 0;
+    }
+
+    public int pinjam(User user, Book book, int lamaHari) throws SQLException {
+        query = "INSERT INTO peminjaman (uid, bukuid, tanggal_berakhir, status) "
+                + "VALUES (?, ?, DATE_ADD(CURDATE(), INTERVAL ? DAY), ?)";
+        PreparedStatement ps = DBConnection.getConnection().prepareStatement(query);
+        ps.setInt(1, user.getUID());
+        ps.setInt(2, book.getId());
+        ps.setInt(3, lamaHari);
+        ps.setString(4, "Dipinjam");
+        return ps.executeUpdate();
+    }
+
+    public ResultSet selectPeminjaman(User user) throws SQLException {
+        query = "SELECT buku.judul, buku.penulis, buku.penerbit, buku.tahun_terbit, peminjaman.tanggal_berakhir FROM buku JOIN peminjaman ON buku.id = peminjaman.bukuID WHERE uid=? AND status=?";
+        PreparedStatement ps = DBConnection.getConnection().prepareStatement(query);
+        ps.setInt(1, user.getUID());
+        ps.setString(2, "Dipinjam");
+        return ps.executeQuery();
     }
 }

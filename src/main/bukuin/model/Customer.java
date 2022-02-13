@@ -8,12 +8,15 @@ package main.bukuin.model;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.InputMismatchException;
 import java.util.List;
 import java.util.Scanner;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import main.bukuin.entity.Book;
+import main.bukuin.exception.BookNotFoundException;
 import main.bukuin.tablemaker.BookTable;
+import main.bukuin.tablemaker.PinjamanBukuTable;
 import main.bukuin.util.UserValidation;
 
 /**
@@ -119,6 +122,7 @@ public class Customer extends UserService implements CustomerAccess {
             System.out.println("1. Tampilkan Semua Buku");
             System.out.println("2. Cari Buku");
             System.out.println("3. Pinjam");
+            System.out.println("0. Kembali");
             System.out.print("Masukkan Pilihan : ");
             menu = scan.nextLine();
             switch (menu) {
@@ -137,9 +141,18 @@ public class Customer extends UserService implements CustomerAccess {
                     System.out.println("");
                     break;
                 case "3":
+                    System.out.println("");
                     pinjam();
+                    System.out.println("");
                     break;
                 case "0":
+                    System.out.print("Apakah Anda Yakin Ingin \"Logout\" ? (Y/N) : ");
+                    String opsi = scan.nextLine();
+                    if ("y".equalsIgnoreCase(opsi)) {
+                        menu = "0";
+                    } else {
+                        menu = "";
+                    }
                     break;
                 default:
                     System.out.println("Masukkan Salah");
@@ -148,14 +161,66 @@ public class Customer extends UserService implements CustomerAccess {
             }
         } while (!menu.equals("0"));
     }
-    
+
     public void pinjam() {
         Scanner scan = new Scanner(System.in);
+        int idBuku;
+        String opsi;
+        int lamaHari;
+        Book book;
+        try {
+            System.out.print("Masukkan ID Buku : ");
+            idBuku = scan.nextInt();
+            scan.nextLine();
+            System.out.println("");
+            System.out.println("Buku Yang Akan Dipinjam ");
+            book = bookRepository.selectBook(idBuku);
+            if (book == null) {
+                throw new BookNotFoundException();
+            }
+            book.display();
+            System.out.print("Anda Akan Meminjam Buku Ini (Y/N) ? ");
+            opsi = scan.nextLine();
+            if (opsi.equalsIgnoreCase("Y")) {
+                System.out.print("Berapa Hari Anda Akan Meminjam ? ");
+                lamaHari = scan.nextInt();
+                if (lamaHari < 1) {
+                    throw new Exception("Lama Hari Tidak Valid");
+                }
+                if (peminjamanRepository.pinjam(this, book, lamaHari) == 1) {
+                    System.out.println("Berhasil Meminjam Buku");
+                }
+            } else {
+                System.out.println("Masukkan Salah, Coba Lagi");
+            }
+        } catch (Exception e) {
+            if (e instanceof InputMismatchException) {
+                System.out.println("Masukkan Salah, Coba Lagi");
+            } else {
+                System.out.println(e.getMessage());
+            }
+        }
     }
 
     @Override
     public void daftarPinjaman() {
-
+        Scanner scan = new Scanner(System.in);
+        try {
+            ResultSet setBuku = peminjamanRepository.selectPeminjaman(this);
+            List<Integer> CL = new ArrayList<>();
+            CL.add(bookRepository.getMaxLength("Judul"));
+            CL.add(bookRepository.getMaxLength("Penulis"));
+            CL.add(bookRepository.getMaxLength("Penerbit"));
+            CL.add(bookRepository.getMaxLength("Tahun_Terbit"));
+            CL.add(peminjamanRepository.getMaxLength("tanggal_berakhir"));
+            PinjamanBukuTable table = new PinjamanBukuTable(setBuku, CL);
+            System.out.println("Buku Yang Dipinjam Kamu, Iya Kamu.");
+            table.display();
+            System.out.print("Tekan Enter Untuk Kembali...");
+            scan.nextLine();
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
     }
 
     @Override
