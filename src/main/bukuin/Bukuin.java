@@ -8,6 +8,7 @@ package main.bukuin;
 import java.sql.SQLException;
 import java.util.Scanner;
 import main.bukuin.db.DBConnection;
+import main.bukuin.system.ForgotAccount;
 import main.bukuin.system.Login;
 import main.bukuin.system.LoginSession;
 import main.bukuin.system.Register;
@@ -19,6 +20,7 @@ public class Bukuin {
             String menu;
             Register register = new Register();
             Login login = new Login();
+            ForgotAccount forgotAccount = new ForgotAccount();
             LoginSession loginSession;
             do {
                 Scanner scan = new Scanner(System.in);
@@ -45,6 +47,9 @@ public class Bukuin {
                         System.out.println("");
                         break;
                     case "3":
+                        System.out.println("");
+                        forgotAccount.run();
+                        System.out.println("");
                         break;
                     case "0":
                         break;

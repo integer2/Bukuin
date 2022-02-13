@@ -50,6 +50,25 @@ public class UserRepository {
         return ps.executeUpdate();
     }
 
+    public User getUser(String email) throws SQLException {
+        query = "SELECT * FROM user WHERE BINARY email=? AND RoleID = 3";
+        PreparedStatement ps = DBConnection.getConnection().prepareStatement(query);
+        ps.setString(1, email);
+        ResultSet rs = ps.executeQuery();
+        if (!rs.next()) {
+            return null;
+        }
+
+        User user = new User();
+        user.setUID(rs.getInt("UID"));
+        user.setNama(rs.getString("Nama"));
+        user.setEmail(rs.getString("Email"));
+        user.setUsername(rs.getString("Username"));
+        user.setPassword(rs.getString("Password"));
+        user.setRole(rs.getInt("RoleID"));
+        return user;
+    }
+
     public User selectAccount(String username, String password) throws SQLException {
         query = "SELECT * FROM user WHERE BINARY username=? AND BINARY password=?";
         PreparedStatement selectUser = DBConnection.getConnection().prepareStatement(query);

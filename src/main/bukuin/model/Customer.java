@@ -104,6 +104,13 @@ public class Customer extends UserService implements CustomerAccess {
                     System.out.println("");
                     break;
                 case "0":
+                    System.out.print("Apakah Anda Yakin Ingin \"Logout\" ? (Y/N) : ");
+                    String opsi = scan.nextLine();
+                    if ("y".equalsIgnoreCase(opsi)) {
+                        menu = "0";
+                    } else {
+                        menu = "";
+                    }
                     break;
                 default:
                     System.out.println("Masukkan Salah");
@@ -146,13 +153,6 @@ public class Customer extends UserService implements CustomerAccess {
                     System.out.println("");
                     break;
                 case "0":
-                    System.out.print("Apakah Anda Yakin Ingin \"Logout\" ? (Y/N) : ");
-                    String opsi = scan.nextLine();
-                    if ("y".equalsIgnoreCase(opsi)) {
-                        menu = "0";
-                    } else {
-                        menu = "";
-                    }
                     break;
                 default:
                     System.out.println("Masukkan Salah");
