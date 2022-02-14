@@ -61,9 +61,17 @@ public class Customer extends UserService implements CustomerAccess {
                     System.out.println("");
                     break;
                 case "0":
+                    System.out.print("Apakah Anda Yakin Ingin \"Logout\" ? (Y/N) : ");
+                    String opsi = scan.nextLine();
+                    if ("y".equalsIgnoreCase(opsi)) {
+                        menu = "0";
+                    } else {
+                        menu = "";
+                    }
                     break;
                 default:
                     System.out.println("Masukkan Salah!");
+                    System.out.println("");
                     break;
             }
         } while (!menu.equals("0"));
@@ -75,6 +83,7 @@ public class Customer extends UserService implements CustomerAccess {
         String menu;
         do {
             this.showInfo();
+            System.out.println("========================");
             System.out.println("1. Ubah Nama");
             System.out.println("2. Ubah Email");
             System.out.println("3. Ubah Username");
@@ -104,16 +113,10 @@ public class Customer extends UserService implements CustomerAccess {
                     System.out.println("");
                     break;
                 case "0":
-                    System.out.print("Apakah Anda Yakin Ingin \"Logout\" ? (Y/N) : ");
-                    String opsi = scan.nextLine();
-                    if ("y".equalsIgnoreCase(opsi)) {
-                        menu = "0";
-                    } else {
-                        menu = "";
-                    }
                     break;
                 default:
                     System.out.println("Masukkan Salah");
+                    System.out.println("");
             }
         } while (!menu.equals("0"));
         super.showInfo();
@@ -145,6 +148,11 @@ public class Customer extends UserService implements CustomerAccess {
                 case "2":
                     System.out.println("");
                     setBuku = cariBuku();
+                    if (setBuku == null) {
+                        System.out.println("========================");
+                        System.out.print("Buku Tidak Ditemukan...");
+                        scan.nextLine();
+                    }
                     System.out.println("");
                     break;
                 case "3":
@@ -169,6 +177,9 @@ public class Customer extends UserService implements CustomerAccess {
         int lamaHari;
         Book book;
         try {
+            if (peminjamanRepository.peminjamanCount(this) >= 3) {
+                throw new Exception("Maksimal Peminjaman 3 Buku");
+            }
             System.out.print("Masukkan ID Buku : ");
             idBuku = scan.nextInt();
             scan.nextLine();
@@ -184,8 +195,9 @@ public class Customer extends UserService implements CustomerAccess {
             if (opsi.equalsIgnoreCase("Y")) {
                 System.out.print("Berapa Hari Anda Akan Meminjam ? ");
                 lamaHari = scan.nextInt();
-                if (lamaHari < 1) {
-                    throw new Exception("Lama Hari Tidak Valid");
+                scan.nextLine();
+                if (lamaHari < 1 && lamaHari > 7) {
+                    throw new Exception("Lama Peminjaman Hanya 1 - 7 Hari");
                 }
                 if (peminjamanRepository.pinjam(this, book, lamaHari) == 1) {
                     System.out.println("Berhasil Meminjam Buku");
@@ -200,6 +212,8 @@ public class Customer extends UserService implements CustomerAccess {
                 System.out.println(e.getMessage());
             }
         }
+        System.out.print("Tekan Enter Untuk Kembali...");
+        scan.nextLine();
     }
 
     @Override
@@ -207,15 +221,20 @@ public class Customer extends UserService implements CustomerAccess {
         Scanner scan = new Scanner(System.in);
         try {
             ResultSet setBuku = peminjamanRepository.selectPeminjaman(this);
-            List<Integer> CL = new ArrayList<>();
-            CL.add(bookRepository.getMaxLength("Judul"));
-            CL.add(bookRepository.getMaxLength("Penulis"));
-            CL.add(bookRepository.getMaxLength("Penerbit"));
-            CL.add(bookRepository.getMaxLength("Tahun_Terbit"));
-            CL.add(peminjamanRepository.getMaxLength("tanggal_berakhir"));
-            PinjamanBukuTable table = new PinjamanBukuTable(setBuku, CL);
-            System.out.println("Buku Yang Dipinjam Kamu, Iya Kamu.");
-            table.display();
+            if (setBuku.next()) {
+                setBuku.beforeFirst();
+                List<Integer> CL = new ArrayList<>();
+                CL.add(bookRepository.getMaxLength("Judul"));
+                CL.add(bookRepository.getMaxLength("Penulis"));
+                CL.add(bookRepository.getMaxLength("Penerbit"));
+                CL.add(bookRepository.getMaxLength("Tahun_Terbit"));
+                CL.add(peminjamanRepository.getMaxLength("tanggal_berakhir"));
+                PinjamanBukuTable table = new PinjamanBukuTable(setBuku, CL);
+                System.out.println("Buku Yang Dipinjam Kamu, Iya Kamu.");
+                table.display();
+            } else {
+                System.out.println("Belum Ada Buku Yang Dipinjam Saat Ini...");
+            }
             System.out.print("Tekan Enter Untuk Kembali...");
             scan.nextLine();
         } catch (Exception e) {

@@ -19,6 +19,11 @@ import main.bukuin.entity.User;
 public class PeminjamanRepository {
 
     private String query;
+    
+    public int updateStatus() throws SQLException {
+        query = "UPDATE peminjaman SET status = 'Kembali' WHERE CURDATE() > Tanggal_Berakhir;";
+        return DBConnection.getConnection().createStatement().executeUpdate(query);
+    }
 
     public ResultSet selectAll() throws SQLException {
         query = "SELECT * FROM peminjaman";
@@ -34,15 +39,29 @@ public class PeminjamanRepository {
         return 0;
     }
 
-    public int pinjam(User user, Book book, int lamaHari) throws SQLException {
+    public int pinjam(User user, Book book, int lamaHari) throws SQLException, Exception {
+        if(isDipinjam(user, book)) {
+            throw new Exception("Buku Sudah Dipinjam");
+        }
         query = "INSERT INTO peminjaman (uid, bukuid, tanggal_berakhir, status) "
-                + "VALUES (?, ?, DATE_ADD(CURDATE(), INTERVAL ? DAY), ?)";
+                + "VALUES (?, ?, DATE_ADD(NOW(), INTERVAL ? DAY), ?)";
         PreparedStatement ps = DBConnection.getConnection().prepareStatement(query);
         ps.setInt(1, user.getUID());
         ps.setInt(2, book.getId());
         ps.setInt(3, lamaHari);
         ps.setString(4, "Dipinjam");
         return ps.executeUpdate();
+    }
+    
+    public boolean isDipinjam(User user, Book book) throws SQLException {
+        query = "SELECT buku.id FROM buku JOIN peminjaman ON buku.id = peminjaman.bukuID WHERE peminjaman.uid=? AND peminjaman.bukuID=? AND status='Dipinjam'";
+        PreparedStatement ps1 = DBConnection.getConnection().prepareStatement(query);
+        ps1.setInt(1, user.getUID());
+        ps1.setInt(2, book.getId());
+        if(ps1.executeQuery().next()) {
+            return true;
+        }
+        return false;
     }
 
     public ResultSet selectPeminjaman(User user) throws SQLException {
@@ -51,5 +70,16 @@ public class PeminjamanRepository {
         ps.setInt(1, user.getUID());
         ps.setString(2, "Dipinjam");
         return ps.executeQuery();
+    }
+    
+    public int peminjamanCount(User user) throws SQLException {
+        query = "SELECT COUNT(*) AS JUMLAH FROM buku JOIN peminjaman ON buku.id=peminjaman.bukuid WHERE status='Dipinjam' AND uid=?";
+        PreparedStatement ps = DBConnection.getConnection().prepareStatement(query);
+        ps.setInt(1, user.getUID());
+        ResultSet rs = ps.executeQuery();
+        while (rs.next()) {            
+            return rs.getInt("Jumlah");
+        }
+        return 0;
     }
 }

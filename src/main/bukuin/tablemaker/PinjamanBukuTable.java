@@ -38,7 +38,7 @@ public class PinjamanBukuTable extends AbstrackTableMaker {
         System.out.format(headerFormat, columnName.toArray());
         System.out.println(rowVert);
         while (rs.next()) {
-            System.out.format(format, rs.getString("judul"), rs.getString("penulis"), rs.getString("penerbit"), rs.getString("tahun_terbit"), rs.getString("tanggal_berakhir"));
+            System.out.format(format, rs.getString("judul"), rs.getString("penulis"), rs.getString("penerbit"), rs.getString("tahun_terbit"), rs.getString("tanggal_berakhir").substring(0, 19));
         }
         System.out.println(rowVert);
     }

@@ -135,7 +135,7 @@ public class UserRepository {
     }
 
     public ResultSet selectAll(String roleName) throws SQLException {
-        query = "SELECT UID, user.nama, email, username, tanggal_dibuat FROM user, role WHERE user.roleid=role.id AND role.nama=\"" + roleName + "\"";
+        query = "SELECT UID, user.nama, email, username, password, tanggal_dibuat FROM user, role WHERE user.roleid=role.id AND role.nama=\"" + roleName + "\"";
         return DBConnection.getConnection().createStatement().executeQuery(query);
     }
 

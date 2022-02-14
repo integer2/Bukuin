@@ -34,8 +34,8 @@ public class UserTable extends AbstrackTableMaker {
             columnName.add(metaData.getColumnName(i));
         }
 
-        String headerFormat = "| %-" + CL.get(0) + "s | %-" + CL.get(1) + "s | %-" + CL.get(2) + "s | %-" + CL.get(3) + "s | %-" + CL.get(4) + "s |%n";
-        String format = "| %-" + CL.get(0) + "s | %-" + CL.get(1) + "s | %-" + CL.get(2) + "s | %-" + CL.get(3) + "s | %-" + CL.get(4) + "s |%n";
+        String headerFormat = "| %-" + CL.get(0) + "s | %-" + CL.get(1) + "s | %-" + CL.get(2) + "s | %-" + CL.get(3) + "s | %-" + CL.get(4) + "s | %-" + CL.get(5) + "s |%n";
+        String format = "| %-" + CL.get(0) + "s | %-" + CL.get(1) + "s | %-" + CL.get(2) + "s | %-" + CL.get(3) + "s | %-" + CL.get(4) + "s | %-" + CL.get(5) + "s |%n";
 
         System.out.println(rowVert);
         System.out.format(headerFormat, columnName.toArray());

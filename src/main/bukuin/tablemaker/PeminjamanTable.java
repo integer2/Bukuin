@@ -35,7 +35,7 @@ public class PeminjamanTable extends AbstrackTableMaker {
         System.out.format(headerFormat, columnName.toArray());
         System.out.println(rowVert);
         while (rs.next()) {
-            System.out.format(format, rs.getString("ID"), rs.getString("UID"), rs.getString("BukuID"), rs.getString("Tanggal_Peminjaman"), rs.getString("Tanggal_Berakhir"), rs.getString("Status"));
+            System.out.format(format, rs.getString("ID"), rs.getString("UID"), rs.getString("BukuID"), rs.getString("Tanggal_Peminjaman").substring(0, 19), rs.getString("Tanggal_Berakhir").substring(0, 19), rs.getString("Status"));
         }
         System.out.println(rowVert);
     }

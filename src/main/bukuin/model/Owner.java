@@ -231,6 +231,7 @@ public class Owner extends UserService implements OwnerAccess, AdminAccess {
             CL.add(userRepository.getMaxLength("nama", "Admin"));
             CL.add(userRepository.getMaxLength("email", "Admin"));
             CL.add(userRepository.getMaxLength("username", "Admin"));
+            CL.add(userRepository.getMaxLength("password", "Admin"));
             CL.add(userRepository.getMaxLength("tanggal_dibuat", "Admin"));
             ResultSet rs = userRepository.selectAll("Admin");
             UserTable ut = new UserTable(rs, CL);
@@ -324,6 +325,7 @@ public class Owner extends UserService implements OwnerAccess, AdminAccess {
             CL.add(userRepository.getMaxLength("nama", "Customer"));
             CL.add(userRepository.getMaxLength("email", "Customer"));
             CL.add(userRepository.getMaxLength("username", "Customer"));
+            CL.add(userRepository.getMaxLength("password", "Customer"));
             CL.add(userRepository.getMaxLength("tanggal_dibuat", "Customer"));
             ResultSet rs = userRepository.selectAll("Customer");
             UserTable ut = new UserTable(rs, CL);

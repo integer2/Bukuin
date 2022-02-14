@@ -7,7 +7,6 @@ package main.bukuin.system;
 
 import java.util.Scanner;
 import main.bukuin.entity.User;
-import main.bukuin.exception.UserNotFoundException;
 import main.bukuin.repository.UserRepository;
 import main.bukuin.util.UserValidation;
 
