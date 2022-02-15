@@ -31,7 +31,7 @@ public class Register implements RegisterValidation {
             System.out.print("Password : ");
             user.setPassword(scanner.nextLine());
             user.setRole(3);
-            if (isNameValid(user.getNama()) && isEmailValid(user.getEmail())) {
+            if (isNameValid(user.getNama()) && isEmailValid(user.getEmail()) && isUsernameValid(user.getUsername()) && isPasswordValid(user.getPassword())) {
                 if (isEmailExist(user.getEmail()) && isUsernameExist(user.getUsername())) {
                     userRepository.save(user);
                     valid = true;
