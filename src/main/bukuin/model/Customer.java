@@ -5,19 +5,19 @@
  */
 package main.bukuin.model;
 
+import service.UserService;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.InputMismatchException;
 import java.util.List;
 import java.util.Scanner;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 import main.bukuin.entity.Book;
 import main.bukuin.exception.BookNotFoundException;
 import main.bukuin.tablemaker.BookTable;
 import main.bukuin.tablemaker.PinjamanBukuTable;
 import main.bukuin.util.UserValidation;
+import main.bukuin.util.Utils;
 
 /**
  *
@@ -200,20 +200,21 @@ public class Customer extends UserService implements CustomerAccess {
                     throw new Exception("Lama Peminjaman Hanya 1 - 7 Hari");
                 }
                 if (peminjamanRepository.pinjam(this, book, lamaHari) == 1) {
-                    System.out.println("Berhasil Meminjam Buku");
+                    System.out.print("Berhasil Meminjam Buku");
                 }
+            } else if(opsi.equalsIgnoreCase("N")) {
+                System.out.print("Batal...");
             } else {
-                System.out.println("Masukkan Salah, Coba Lagi");
+                System.out.print("Masukkan Salah, Coba Lagi...");
             }
         } catch (Exception e) {
             if (e instanceof InputMismatchException) {
-                System.out.println("Masukkan Salah, Coba Lagi");
+                System.out.print("Masukkan Salah, Coba Lagi...");
             } else {
-                System.out.println(e.getMessage());
+                System.out.print(e.getMessage() + "...");
             }
         }
-        System.out.print("Tekan Enter Untuk Kembali...");
-        scan.nextLine();
+        Utils.pause();
     }
 
     @Override
@@ -369,6 +370,11 @@ public class Customer extends UserService implements CustomerAccess {
                 System.out.println(ex.getMessage());
             }
         }
+    }
+    
+    @Override
+    public void updatePassword() {
+        super.updatePassword();
     }
 
 }

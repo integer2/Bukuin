@@ -5,12 +5,6 @@
  */
 package main.bukuin.model;
 
-import java.sql.SQLException;
-
-/**
- *
- * @author IchsanN
- */
 public interface AdminAccess {
     public void showAllTransactions();
     public void showAllCustomers();

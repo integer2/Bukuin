@@ -165,26 +165,25 @@ public class UserRepository {
     public boolean addUser(int roleID) {
         boolean success = false;
         Scanner scan = new Scanner(System.in);
-        User newAdmin = new Admin();
-        System.out.println("Tambah Admin");
+        User newUser = new User();
         System.out.print("Nama     : ");
-        newAdmin.setNama(scan.nextLine());
+        newUser.setNama(scan.nextLine());
         System.out.print("Email    : ");
-        newAdmin.setEmail(scan.nextLine());
+        newUser.setEmail(scan.nextLine());
         System.out.print("Username : ");
-        newAdmin.setUsername(scan.nextLine());
+        newUser.setUsername(scan.nextLine());
         System.out.print("Password : ");
-        newAdmin.setPassword(scan.nextLine());
-        newAdmin.setRole(roleID);
+        newUser.setPassword(scan.nextLine());
+        newUser.setRole(roleID);
         try {
-            if (UserValidation.isNameValid(newAdmin.getNama()) && UserValidation.isEmailValid(newAdmin.getEmail())) {
-                if (UserValidation.isEmailExist(newAdmin.getEmail()) && UserValidation.isUsernameExist(newAdmin.getUsername())) {
-                    this.save(newAdmin);
+            if (UserValidation.isNameValid(newUser.getNama()) && UserValidation.isEmailValid(newUser.getEmail()) && UserValidation.isUsernameValid(newUser.getUsername()) && UserValidation.isPasswordValid(newUser.getPassword())) {
+                if (UserValidation.isEmailExist(newUser.getEmail()) && UserValidation.isUsernameExist(newUser.getUsername())) {
+                    this.save(newUser);
                     success = true;
                 }
             }
         } catch (Exception e) {
-            System.out.println(e.getMessage());
+            System.out.print(e.getMessage() + "...");
         }
         return success;
     }

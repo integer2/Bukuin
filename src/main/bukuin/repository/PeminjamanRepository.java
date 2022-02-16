@@ -26,6 +26,7 @@ public class PeminjamanRepository {
     }
 
     public ResultSet selectAll() throws SQLException {
+        updateStatus();
         query = "SELECT * FROM peminjaman";
         return DBConnection.getConnection().createStatement().executeQuery(query);
     }
@@ -40,6 +41,7 @@ public class PeminjamanRepository {
     }
 
     public int pinjam(User user, Book book, int lamaHari) throws SQLException, Exception {
+        updateStatus();
         if(isDipinjam(user, book)) {
             throw new Exception("Buku Sudah Dipinjam");
         }
@@ -65,6 +67,7 @@ public class PeminjamanRepository {
     }
 
     public ResultSet selectPeminjaman(User user) throws SQLException {
+        updateStatus();
         query = "SELECT buku.judul, buku.penulis, buku.penerbit, buku.tahun_terbit, peminjaman.tanggal_berakhir FROM buku JOIN peminjaman ON buku.id = peminjaman.bukuID WHERE uid=? AND status=?";
         PreparedStatement ps = DBConnection.getConnection().prepareStatement(query);
         ps.setInt(1, user.getUID());
@@ -73,6 +76,7 @@ public class PeminjamanRepository {
     }
     
     public int peminjamanCount(User user) throws SQLException {
+        updateStatus();
         query = "SELECT COUNT(*) AS JUMLAH FROM buku JOIN peminjaman ON buku.id=peminjaman.bukuid WHERE status='Dipinjam' AND uid=?";
         PreparedStatement ps = DBConnection.getConnection().prepareStatement(query);
         ps.setInt(1, user.getUID());

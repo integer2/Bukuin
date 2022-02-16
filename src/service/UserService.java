@@ -3,7 +3,7 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-package main.bukuin.model;
+package service;
 
 import java.sql.SQLException;
 import java.util.Scanner;
