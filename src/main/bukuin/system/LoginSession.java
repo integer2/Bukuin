@@ -6,7 +6,7 @@
 package main.bukuin.system;
 
 import main.bukuin.entity.User;
-import service.UserService;
+import main.bukuin.service.UserService;
 
 /**
  *

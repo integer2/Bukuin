@@ -5,11 +5,11 @@
  */
 package main.bukuin.model;
 
-import service.TransactionService;
-import service.UserService;
-import service.BookService;
+import main.bukuin.service.TransactionService;
+import main.bukuin.service.UserService;
+import main.bukuin.service.BookService;
 import java.util.Scanner;
-import service.UserManagementService;
+import main.bukuin.service.UserManagementService;
 
 /**
  *

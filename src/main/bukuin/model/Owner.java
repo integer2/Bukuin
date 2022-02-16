@@ -5,18 +5,11 @@
  */
 package main.bukuin.model;
 
-import service.TransactionService;
-import service.UserService;
-import service.BookService;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-import java.util.ArrayList;
-import java.util.InputMismatchException;
-import java.util.List;
+import main.bukuin.service.TransactionService;
+import main.bukuin.service.UserService;
+import main.bukuin.service.BookService;
 import java.util.Scanner;
-import main.bukuin.tablemaker.UserTable;
-import main.bukuin.util.Utils;
-import service.UserManagementService;
+import main.bukuin.service.UserManagementService;
 
 public class Owner extends UserService implements OwnerAccess, AdminAccess {
 

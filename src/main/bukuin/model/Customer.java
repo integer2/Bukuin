@@ -5,7 +5,7 @@
  */
 package main.bukuin.model;
 
-import service.UserService;
+import main.bukuin.service.UserService;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;

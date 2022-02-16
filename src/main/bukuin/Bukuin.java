@@ -5,9 +5,9 @@
  */
 package main.bukuin;
 
-import java.sql.SQLException;
 import java.util.Scanner;
 import main.bukuin.db.DBConnection;
+import main.bukuin.db.DBEnv;
 import main.bukuin.system.ForgotAccount;
 import main.bukuin.system.Login;
 import main.bukuin.system.LoginSession;
@@ -15,7 +15,8 @@ import main.bukuin.system.Register;
 
 public class Bukuin {
 
-    public static void main(String[] args) throws SQLException {
+    public static void main(String[] args) {
+        DBEnv.build();
         if (DBConnection.isConnected()) {
             String menu;
             Register register = new Register();

@@ -1,4 +1,4 @@
-package service;
+package main.bukuin.service;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
