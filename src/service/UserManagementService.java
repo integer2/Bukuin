@@ -94,6 +94,7 @@ public class UserManagementService {
         if (userRepository.addUser(3)) {
             System.out.print("Customer Telah Ditambahkan...");
         }
+        Utils.pause();
     }
 
     public void deleteCustomer(UserRepository userRepository) {

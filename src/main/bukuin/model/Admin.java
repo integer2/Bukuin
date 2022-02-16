@@ -42,7 +42,7 @@ public class Admin extends UserService implements AdminAccess {
         do {
             super.menu();
             System.out.println("1. Kelola Buku");
-            System.out.println("2. Daftar Customer");
+            System.out.println("2. Kelola Customer");
             System.out.println("3. Daftar Transaksi");
             System.out.println("4. Profile");
             System.out.println("0. Logout");
@@ -56,7 +56,7 @@ public class Admin extends UserService implements AdminAccess {
                     break;
                 case "2":
                     System.out.println("");
-                    showAllCustomers();
+                    menuKelolaCustomer();
                     System.out.println("");
                     break;
                 case "3":
@@ -115,6 +115,42 @@ public class Admin extends UserService implements AdminAccess {
                 case "4":
                     System.out.println("");
                     deleteBook();
+                    System.out.println("");
+                    break;
+                case "0":
+                    break;
+                default:
+                    System.out.println("Masukkan Salah!");
+                    System.out.println("");
+                    break;
+            }
+        } while (!"0".equals(menu));
+    }
+    
+    public void menuKelolaCustomer() {
+        Scanner scan = new Scanner(System.in);
+        String menu;
+        do {
+            System.out.println("1. Daftar Customer");
+            System.out.println("2. Tambah Customer");
+            System.out.println("3. Hapus Customer");
+            System.out.println("0. Kembali");
+            System.out.print("Masukkan Pilihan : ");
+            menu = scan.nextLine();
+            switch (menu) {
+                case "1":
+                    System.out.println("");
+                    showAllCustomers();
+                    System.out.println("");
+                    break;
+                case "2":
+                    System.out.println("");
+                    addNewCustomer();
+                    System.out.println("");
+                    break;
+                case "3":
+                    System.out.println("");
+                    deleteCustomer();
                     System.out.println("");
                     break;
                 case "0":
