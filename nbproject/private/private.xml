@@ -8,19 +8,18 @@
         </group>
         <group name="TUBES">
             <file>file:/D:/TUBES/Bukuin/src/main/bukuin/model/CustomerAccess.java</file>
-            <file>file:/D:/TUBES/Bukuin/src/main/bukuin/tablemaker/AbstrackTableMaker.java</file>
-            <file>file:/D:/TUBES/Bukuin/src/main/bukuin/system/ForgotAccount.java</file>
-            <file>file:/D:/TUBES/Bukuin/src/main/bukuin/tablemaker/UserTable.java</file>
             <file>file:/D:/TUBES/Bukuin/src/main/bukuin/model/Customer.java</file>
-            <file>file:/D:/TUBES/Bukuin/src/main/bukuin/model/Admin.java</file>
             <file>file:/D:/TUBES/Bukuin/src/main/bukuin/repository/UserRepository.java</file>
+            <file>file:/D:/TUBES/Bukuin/src/main/bukuin/model/Admin.java</file>
             <file>file:/D:/TUBES/Bukuin/src/main/bukuin/Bukuin.java</file>
-            <file>file:/D:/TUBES/Bukuin/src/main/bukuin/repository/PeminjamanRepository.java</file>
             <file>file:/D:/TUBES/Bukuin/src/main/bukuin/model/Owner.java</file>
-            <file>file:/D:/TUBES/Bukuin/src/main/bukuin/db/DBConnection.java</file>
-            <file>file:/D:/TUBES/Bukuin/src/main/bukuin/tablemaker/PinjamanBukuTable.java</file>
-            <file>file:/D:/TUBES/Bukuin/src/main/bukuin/system/Register.java</file>
-            <file>file:/D:/TUBES/Bukuin/src/main/bukuin/tablemaker/PeminjamanTable.java</file>
+            <file>file:/D:/TUBES/Bukuin/src/service/UserService.java</file>
+            <file>file:/D:/TUBES/Bukuin/src/main/bukuin/repository/PeminjamanRepository.java</file>
+            <file>file:/D:/TUBES/Bukuin/src/main/bukuin/model/AdminAccess.java</file>
+            <file>file:/D:/TUBES/Bukuin/src/service/TransactionService.java</file>
+            <file>file:/D:/TUBES/Bukuin/src/service/BookService.java</file>
+            <file>file:/D:/TUBES/Bukuin/src/main/bukuin/util/Utils.java</file>
+            <file>file:/D:/TUBES/Bukuin/src/main/bukuin/util/BookValidation.java</file>
         </group>
     </open-files>
 </project-private>

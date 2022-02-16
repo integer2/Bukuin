@@ -10,9 +10,10 @@ package main.bukuin.model;
  * @author IchsanN
  */
 public interface OwnerAccess extends AdminAccess {
-    void showAllAdmin();
-    void addNewAdmin();
-    void deleteAdmin();
-    void addNewCustomer();
-    void deleteCustomer();
+
+    public void showAllAdmin();
+
+    public void addNewAdmin();
+
+    public void deleteAdmin();
 }

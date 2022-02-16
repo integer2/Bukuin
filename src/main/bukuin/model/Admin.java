@@ -8,12 +8,8 @@ package main.bukuin.model;
 import service.TransactionService;
 import service.UserService;
 import service.BookService;
-import java.sql.ResultSet;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Scanner;
-import main.bukuin.tablemaker.UserTable;
-import main.bukuin.util.Utils;
+import service.UserManagementService;
 
 /**
  *
@@ -23,16 +19,19 @@ public class Admin extends UserService implements AdminAccess {
 
     private final BookService bookService;
     private final TransactionService transactionService;
+    private final UserManagementService userManagementService;
 
     public Admin() {
         this.transactionService = new TransactionService();
         this.bookService = new BookService();
+        this.userManagementService = new UserManagementService();
     }
 
     public Admin(int UID, String nama, String email, String username, String password, int role) {
         super(UID, nama, email, username, password, role);
         this.transactionService = new TransactionService();
         this.bookService = new BookService();
+        this.userManagementService = new UserManagementService();
     }
 
     @Override
@@ -160,26 +159,6 @@ public class Admin extends UserService implements AdminAccess {
     }
 
     @Override
-    public void showAllCustomers() {
-        try {
-            List<Integer> CL = new ArrayList<>();
-            CL.add(userRepository.getMaxLength("uid", "Customer"));
-            CL.add(userRepository.getMaxLength("nama", "Customer"));
-            CL.add(userRepository.getMaxLength("email", "Customer"));
-            CL.add(userRepository.getMaxLength("username", "Customer"));
-            CL.add(userRepository.getMaxLength("password", "Customer"));
-            CL.add(userRepository.getMaxLength("tanggal_dibuat", "Customer"));
-            ResultSet rs = userRepository.selectAll("Customer");
-            UserTable ut = new UserTable(rs, CL);
-            ut.display();
-            System.out.print("Tekan Enter Untuk Kembali...");
-        } catch (Exception e) {
-            System.out.println(e.getMessage());
-        }
-        Utils.pause();
-    }
-
-    @Override
     public void showAllBooks() {
         bookService.showAll(bookRepository);
     }
@@ -197,5 +176,20 @@ public class Admin extends UserService implements AdminAccess {
     @Override
     public void updateBook() {
         bookService.update(bookRepository);
+    }
+
+    @Override
+    public void showAllCustomers() {
+        userManagementService.showAllCustomer(userRepository);
+    }
+
+    @Override
+    public void addNewCustomer() {
+        userManagementService.addCustomer(userRepository);
+    }
+
+    @Override
+    public void deleteCustomer() {
+        userManagementService.deleteCustomer(userRepository);
     }
 }

@@ -6,10 +6,20 @@
 package main.bukuin.model;
 
 public interface AdminAccess {
+
     public void showAllTransactions();
+
     public void showAllCustomers();
+
     public void showAllBooks();
+
     public void addNewBook();
+
     public void deleteBook();
+
     public void updateBook();
+
+    public void addNewCustomer();
+
+    public void deleteCustomer();
 }

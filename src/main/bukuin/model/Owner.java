@@ -16,19 +16,23 @@ import java.util.List;
 import java.util.Scanner;
 import main.bukuin.tablemaker.UserTable;
 import main.bukuin.util.Utils;
+import service.UserManagementService;
 
 public class Owner extends UserService implements OwnerAccess, AdminAccess {
 
     private final BookService bookService;
     private final TransactionService transactionService;
+    private final UserManagementService userManagementService;
 
     public Owner() {
+        this.userManagementService = new UserManagementService();
         this.bookService = new BookService();
         this.transactionService = new TransactionService();
     }
 
     public Owner(int UID, String nama, String email, String username, String password, int role) {
         super(UID, nama, email, username, password, role);
+        this.userManagementService = new UserManagementService();
         this.bookService = new BookService();
         this.transactionService = new TransactionService();
     }
@@ -232,109 +236,37 @@ public class Owner extends UserService implements OwnerAccess, AdminAccess {
 
     @Override
     public void showAllAdmin() {
-        try {
-            List<Integer> CL = new ArrayList<>();
-            CL.add(userRepository.getMaxLength("uid", "Admin"));
-            CL.add(userRepository.getMaxLength("nama", "Admin"));
-            CL.add(userRepository.getMaxLength("email", "Admin"));
-            CL.add(userRepository.getMaxLength("username", "Admin"));
-            CL.add(userRepository.getMaxLength("password", "Admin"));
-            CL.add(userRepository.getMaxLength("tanggal_dibuat", "Admin"));
-            ResultSet rs = userRepository.selectAll("Admin");
-            UserTable ut = new UserTable(rs, CL);
-            ut.display();
-            System.out.print("Tekan Enter Untuk Kembali...");
-        } catch (SQLException ex) {
-            System.out.print(ex + "...");
-        }
-        Utils.pause();
+        userManagementService.showAllAdmin(userRepository);
     }
 
     @Override
     public void addNewAdmin() {
-        System.out.println("Tambah Admin");
-        if (userRepository.addUser(2)) {
-            System.out.print("Admin Telah Ditambahkan...");
-        }
-        Utils.pause();
+        userManagementService.addAdmin(userRepository);
     }
 
     @Override
     public void deleteAdmin() {
-        try {
-            int uid;
-            Scanner intScanner = new Scanner(System.in);
-            System.out.println("Masukkan UID Admin Yang Akan Dihapus");
-            System.out.print("~ ");
-            uid = intScanner.nextInt();
-            if (userRepository.deleteAdmin(uid) == 1) {
-                System.out.print("Berhasil Mengahapus Admin...");
-            } else {
-                System.out.print("UID Yang Dimasukkan Salah...");
-            }
-        } catch (Exception ex) {
-            if (ex instanceof InputMismatchException) {
-                System.out.print("Masukkan Tidak Sesuai...");
-            } else {
-                System.out.print(ex.getMessage() + "...");
-            }
-        }
-        Utils.pause();
+        userManagementService.deleteAdmin(userRepository);
+    }
+
+    @Override
+    public void showAllCustomers() {
+        userManagementService.showAllCustomer(userRepository);
     }
 
     @Override
     public void addNewCustomer() {
-        System.out.println("Tambah Customer");
-        if (userRepository.addUser(3)) {
-            System.out.print("Customer Telah Ditambahkan...");
-        }
+        userManagementService.addCustomer(userRepository);
     }
 
     @Override
     public void deleteCustomer() {
-        try {
-            int uid;
-            Scanner intScanner = new Scanner(System.in);
-            System.out.println("Masukkan UID Customer Yang Akan Dihapus");
-            System.out.print("~ ");
-            uid = intScanner.nextInt();
-            if (userRepository.deleteCustomer(uid) == 1) {
-                System.out.println("Berhasil Mengahapus Customer");
-            } else {
-                System.out.println("UID Yang Dimasukkan Salah");
-            }
-        } catch (Exception ex) {
-            if (ex instanceof InputMismatchException) {
-                System.out.println("Masukkan Tidak Sesuai");
-            } else {
-                System.out.println(ex.getMessage());
-            }
-        }
+        userManagementService.deleteCustomer(userRepository);
     }
 
     @Override
     public void showAllTransactions() {
         transactionService.showAll(peminjamanRepository);
-    }
-
-    @Override
-    public void showAllCustomers() {
-        try {
-            List<Integer> CL = new ArrayList<>();
-            CL.add(userRepository.getMaxLength("uid", "Customer"));
-            CL.add(userRepository.getMaxLength("nama", "Customer"));
-            CL.add(userRepository.getMaxLength("email", "Customer"));
-            CL.add(userRepository.getMaxLength("username", "Customer"));
-            CL.add(userRepository.getMaxLength("password", "Customer"));
-            CL.add(userRepository.getMaxLength("tanggal_dibuat", "Customer"));
-            ResultSet rs = userRepository.selectAll("Customer");
-            UserTable ut = new UserTable(rs, CL);
-            ut.display();
-            System.out.print("Tekan Enter Untuk Kembali...");
-        } catch (Exception e) {
-            System.out.print(e.getMessage() + "...");
-        }
-        Utils.pause();
     }
 
     @Override
