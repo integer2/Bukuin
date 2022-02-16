@@ -12,6 +12,8 @@ import java.util.ArrayList;
 import java.util.InputMismatchException;
 import java.util.List;
 import java.util.Scanner;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import main.bukuin.entity.Book;
 import main.bukuin.exception.BookNotFoundException;
 import main.bukuin.tablemaker.BookTable;
@@ -48,6 +50,8 @@ public class Customer extends UserService implements CustomerAccess {
                 case "1":
                     System.out.println("");
                     daftarPinjaman();
+                    System.out.print("Tekan Enter Untuk Kembali...");
+                    Utils.pause();
                     System.out.println("");
                     break;
                 case "2":
@@ -119,7 +123,6 @@ public class Customer extends UserService implements CustomerAccess {
                     System.out.println("");
             }
         } while (!menu.equals("0"));
-        super.showInfo();
     }
 
     @Override
@@ -132,6 +135,7 @@ public class Customer extends UserService implements CustomerAccess {
             System.out.println("1. Tampilkan Semua Buku");
             System.out.println("2. Cari Buku");
             System.out.println("3. Pinjam");
+            System.out.println("4. Kembalikan Pinjaman");
             System.out.println("0. Kembali");
             System.out.print("Masukkan Pilihan : ");
             menu = scan.nextLine();
@@ -160,6 +164,10 @@ public class Customer extends UserService implements CustomerAccess {
                     pinjam();
                     System.out.println("");
                     break;
+                case "4":
+                    System.out.println("");
+                    kembalikanPinjaman();
+                    System.out.println("");
                 case "0":
                     break;
                 default:
@@ -196,23 +204,49 @@ public class Customer extends UserService implements CustomerAccess {
                 System.out.print("Berapa Hari Anda Akan Meminjam ? ");
                 lamaHari = scan.nextInt();
                 scan.nextLine();
-                if (lamaHari < 1 && lamaHari > 7) {
+                if (lamaHari < 1 || lamaHari > 7) {
                     throw new Exception("Lama Peminjaman Hanya 1 - 7 Hari");
                 }
                 if (peminjamanRepository.pinjam(this, book, lamaHari) == 1) {
-                    System.out.print("Berhasil Meminjam Buku");
+                    System.out.print("Berhasil Meminjam Buku...");
                 }
-            } else if(opsi.equalsIgnoreCase("N")) {
+            } else if (opsi.equalsIgnoreCase("N")) {
                 System.out.print("Batal...");
             } else {
                 System.out.print("Masukkan Salah, Coba Lagi...");
             }
         } catch (Exception e) {
+            if(e instanceof NumberFormatException) {
+                System.out.println("Batal...");
+            }
             if (e instanceof InputMismatchException) {
                 System.out.print("Masukkan Salah, Coba Lagi...");
             } else {
                 System.out.print(e.getMessage() + "...");
             }
+        }
+        Utils.pause();
+    }
+
+    @Override
+    public void kembalikanPinjaman() {
+        try {
+            Scanner scan = new Scanner(System.in);
+            Book book = new Book();
+            daftarPinjaman();
+            System.out.println("Kembalikan Buku - Kosongkan Untuk Batal");
+            System.out.print("ID Buku : ");
+            book.setId(Integer.parseInt(scan.nextLine()));
+            if (peminjamanRepository.kembalikanPinjaman(this, book) == 1) {
+                System.out.print("Buku Dikembalikan...");
+            } else {
+                System.out.print("ID Buku Tidak Sesuai...");
+            }
+        } catch (Exception ex) {
+            if (ex instanceof InputMismatchException) {
+                System.out.print("Masukkan Salah...");
+            }
+            System.out.print(ex.getMessage() + "...");
         }
         Utils.pause();
     }
@@ -225,6 +259,7 @@ public class Customer extends UserService implements CustomerAccess {
             if (setBuku.next()) {
                 setBuku.beforeFirst();
                 List<Integer> CL = new ArrayList<>();
+                CL.add(bookRepository.getMaxLength("ID"));
                 CL.add(bookRepository.getMaxLength("Judul"));
                 CL.add(bookRepository.getMaxLength("Penulis"));
                 CL.add(bookRepository.getMaxLength("Penerbit"));
@@ -236,8 +271,6 @@ public class Customer extends UserService implements CustomerAccess {
             } else {
                 System.out.println("Belum Ada Buku Yang Dipinjam Saat Ini...");
             }
-            System.out.print("Tekan Enter Untuk Kembali...");
-            scan.nextLine();
         } catch (Exception e) {
             System.out.println(e.getMessage());
         }
@@ -371,10 +404,9 @@ public class Customer extends UserService implements CustomerAccess {
             }
         }
     }
-    
+
     @Override
     public void updatePassword() {
         super.updatePassword();
     }
-
 }

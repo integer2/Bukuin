@@ -32,13 +32,13 @@ public class PinjamanBukuTable extends AbstrackTableMaker {
         for (int i = 1; i <= columnCount; i++) {
             columnName.add(metaData.getColumnName(i));
         }
-        String headerFormat = "| %-" + CL.get(0) + "s | %-" + CL.get(1) + "s | %-" + CL.get(2) + "s | %-" + CL.get(3) + "s | %-" + CL.get(4) + "s |%n";
-        String format = "| %-" + CL.get(0) + "s | %-" + CL.get(1) + "s | %-" + CL.get(2) + "s | %-" + CL.get(3) + "s | %-" + CL.get(4) + "s |%n";
+        String headerFormat = "| %-" + CL.get(0) + "s | %-" + CL.get(1) + "s | %-" + CL.get(2) + "s | %-" + CL.get(3) + "s | %-" + CL.get(4) + "s | %-" + CL.get(5) + "s |%n";
+        String format = "| %-" + CL.get(0) + "s | %-" + CL.get(1) + "s | %-" + CL.get(2) + "s | %-" + CL.get(3) + "s | %-" + CL.get(4) + "s | %-" + CL.get(5) + "s |%n";
         System.out.println(rowVert);
         System.out.format(headerFormat, columnName.toArray());
         System.out.println(rowVert);
         while (rs.next()) {
-            System.out.format(format, rs.getString("judul"), rs.getString("penulis"), rs.getString("penerbit"), rs.getString("tahun_terbit"), rs.getString("tanggal_berakhir").substring(0, 19));
+            System.out.format(format, rs.getString("id"), rs.getString("judul"), rs.getString("penulis"), rs.getString("penerbit"), rs.getString("tahun_terbit"), rs.getString("tanggal_berakhir").substring(0, 19));
         }
         System.out.println(rowVert);
     }

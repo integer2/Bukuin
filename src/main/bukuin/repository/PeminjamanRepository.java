@@ -19,7 +19,7 @@ import main.bukuin.entity.User;
 public class PeminjamanRepository {
 
     private String query;
-    
+
     public int updateStatus() throws SQLException {
         query = "UPDATE peminjaman SET status = 'Kembali' WHERE CURDATE() > Tanggal_Berakhir;";
         return DBConnection.getConnection().createStatement().executeUpdate(query);
@@ -42,7 +42,7 @@ public class PeminjamanRepository {
 
     public int pinjam(User user, Book book, int lamaHari) throws SQLException, Exception {
         updateStatus();
-        if(isDipinjam(user, book)) {
+        if (isDipinjam(user, book)) {
             throw new Exception("Buku Sudah Dipinjam");
         }
         query = "INSERT INTO peminjaman (uid, bukuid, tanggal_berakhir, status) "
@@ -54,13 +54,14 @@ public class PeminjamanRepository {
         ps.setString(4, "Dipinjam");
         return ps.executeUpdate();
     }
-    
+
     public boolean isDipinjam(User user, Book book) throws SQLException {
+        updateStatus();
         query = "SELECT buku.id FROM buku JOIN peminjaman ON buku.id = peminjaman.bukuID WHERE peminjaman.uid=? AND peminjaman.bukuID=? AND status='Dipinjam'";
         PreparedStatement ps1 = DBConnection.getConnection().prepareStatement(query);
         ps1.setInt(1, user.getUID());
         ps1.setInt(2, book.getId());
-        if(ps1.executeQuery().next()) {
+        if (ps1.executeQuery().next()) {
             return true;
         }
         return false;
@@ -68,22 +69,33 @@ public class PeminjamanRepository {
 
     public ResultSet selectPeminjaman(User user) throws SQLException {
         updateStatus();
-        query = "SELECT buku.judul, buku.penulis, buku.penerbit, buku.tahun_terbit, peminjaman.tanggal_berakhir FROM buku JOIN peminjaman ON buku.id = peminjaman.bukuID WHERE uid=? AND status=?";
+        query = "SELECT buku.id, buku.judul, buku.penulis, buku.penerbit, buku.tahun_terbit, peminjaman.tanggal_berakhir FROM buku JOIN peminjaman ON buku.id = peminjaman.bukuID WHERE uid=? AND status=?";
         PreparedStatement ps = DBConnection.getConnection().prepareStatement(query);
         ps.setInt(1, user.getUID());
         ps.setString(2, "Dipinjam");
         return ps.executeQuery();
     }
-    
+
     public int peminjamanCount(User user) throws SQLException {
         updateStatus();
         query = "SELECT COUNT(*) AS JUMLAH FROM buku JOIN peminjaman ON buku.id=peminjaman.bukuid WHERE status='Dipinjam' AND uid=?";
         PreparedStatement ps = DBConnection.getConnection().prepareStatement(query);
         ps.setInt(1, user.getUID());
         ResultSet rs = ps.executeQuery();
-        while (rs.next()) {            
+        while (rs.next()) {
             return rs.getInt("Jumlah");
         }
         return 0;
+    }
+
+    public int kembalikanPinjaman(User user, Book book) throws SQLException {
+        if (!isDipinjam(user, book)) {
+            return 0;
+        }
+        query = "UPDATE peminjaman SET status='Kembali' WHERE UID=? AND bukuID=? AND status='Dipinjam'";
+        PreparedStatement ps = DBConnection.getConnection().prepareStatement(query);
+        ps.setInt(1, user.getUID());
+        ps.setInt(2, book.getId());
+        return ps.executeUpdate();
     }
 }
